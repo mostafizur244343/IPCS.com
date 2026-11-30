@@ -1,0 +1,18 @@
+# Render Blueprint — one-click deploy of the Telegram inline bot.
+# Dashboard path: Render → New → Blueprint → point at the repo/folder.
+# BOT_TOKEN is intentionally NOT set here: add it in the Render
+# dashboard (Environment tab) after deploy.
+services:
+  - type: web
+    name: ipcs-telegram-bot
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBAPP_URL
+        value: https://ipcs-com-lwmf.vercel.app
+      - key: BOT_USERNAME
+        value: IPCSPharmaCareBot
