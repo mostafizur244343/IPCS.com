@@ -6,6 +6,12 @@
  * chat: a card with an "Open IPCS PharmaCare" button that opens the
  * web app inside Telegram.
  *
+ * NOTE: Telegram does NOT allow `web_app` buttons in inline-query
+ * results (answerInlineQuery rejects them with 400 BUTTON_TYPE_INVALID).
+ * So the card's button is a plain `url` button to the Mini App link
+ * (t.me/<bot>/pharmacare), which opens the app the same way. `web_app`
+ * buttons are only used in regular messages (e.g. /start).
+ *
  * @param {string} query - the text typed after the bot name (ignored;
  *   the card is the same either way, so sharing is one tap)
  * @param {{ webAppUrl: string, botUsername: string }} config
@@ -29,7 +35,7 @@ function buildInlineResults(query, config) {
       },
       reply_markup: {
         inline_keyboard: [
-          [{ text: 'Open IPCS PharmaCare', web_app: { url: webAppUrl } }],
+          [{ text: 'Open IPCS PharmaCare', url: miniAppLink }],
         ],
       },
     },

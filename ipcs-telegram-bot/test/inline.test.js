@@ -26,7 +26,10 @@ test('inline results: two cards, first opens the web app', () => {
 
   const button = openCard.reply_markup.inline_keyboard[0][0];
   assert.equal(button.text, 'Open IPCS PharmaCare');
-  assert.equal(button.web_app.url, 'https://ipcs-com-lwmf.vercel.app');
+  // Plain url button to the Mini App link — web_app buttons are NOT
+  // allowed in inline results (Telegram rejects them: BUTTON_TYPE_INVALID).
+  assert.equal(button.url, 'https://t.me/IPCSPharmaCareBot/pharmacare');
+  assert.equal(button.web_app, undefined);
 });
 
 test('inline results: second card shares the Mini App link', () => {
@@ -86,8 +89,10 @@ test('handleUpdate answers an inline query via answerInlineQuery', async () => {
   assert.match(calls[0].url, /answerInlineQuery$/);
   assert.equal(calls[0].body.inline_query_id, 'q1');
   assert.equal(calls[0].body.results.length, 2);
-  assert.equal(calls[0].body.results[0].reply_markup.inline_keyboard[0][0].web_app.url,
-    'https://ipcs-com-lwmf.vercel.app');
+  assert.equal(calls[0].body.results[0].reply_markup.inline_keyboard[0][0].url,
+    'https://t.me/IPCSPharmaCareBot/pharmacare');
+  assert.equal(calls[0].body.results[0].reply_markup.inline_keyboard[0][0].web_app,
+    undefined);
 });
 
 test('handleUpdate answers /start with a web_app message', async () => {
