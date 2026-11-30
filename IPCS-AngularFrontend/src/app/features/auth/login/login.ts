@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../../core/services/auth';
 import { LogoComponent } from '../../../shared/components/logo/logo';
 import { LanguageSwitcherComponent } from '../../../shared/components/language-switcher/language-switcher';
+import { ThemeSwitcherComponent } from '../../../shared/components/theme-switcher/theme-switcher';
+import { TelegramShareComponent } from '../../../shared/components/telegram-share/telegram-share';
 
 /**
  * LoginComponent
@@ -15,7 +17,7 @@ import { LanguageSwitcherComponent } from '../../../shared/components/language-s
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, LogoComponent, TranslatePipe, LanguageSwitcherComponent],
+  imports: [CommonModule, FormsModule, RouterLink, LogoComponent, TranslatePipe, LanguageSwitcherComponent, ThemeSwitcherComponent, TelegramShareComponent],
   templateUrl: './login.html',
 })
 export class LoginComponent {

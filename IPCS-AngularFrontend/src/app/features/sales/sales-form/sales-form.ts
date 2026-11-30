@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ApiService } from '../../../core/services/api';
+import { ProductThumbComponent } from '../../../shared/components/product-thumb/product-thumb';
 import Swal from 'sweetalert2';
 
 /**
@@ -14,7 +15,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-sales-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, ProductThumbComponent],
   templateUrl: './sales-form.html'
 })
 export class SalesFormComponent implements OnInit {

@@ -5,8 +5,8 @@ import { PermissionService } from '../../../core/services/permission';
 import { FormsModule } from '@angular/forms';
 import { BaseFeatureComponent } from '../../../shared/components/base-feature';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination';
+import { ProductThumbComponent } from '../../../shared/components/product-thumb/product-thumb';
 import { PagedResult } from '../../../core/models/paged-result';
-import { environment } from '../../../../environments/environment';
 import { TranslatePipe } from '@ngx-translate/core';
 
 /**
@@ -18,7 +18,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, PaginationComponent, TranslatePipe],
+  imports: [CommonModule, RouterModule, FormsModule, PaginationComponent, ProductThumbComponent, TranslatePipe],
   templateUrl: './product-list.html'
 })
 export class ProductListComponent extends BaseFeatureComponent implements OnInit {
@@ -114,11 +114,6 @@ export class ProductListComponent extends BaseFeatureComponent implements OnInit
     }
   }
 
-  getImageUrl(path: string): string {
-    if (!path) return '';
-    if (path.startsWith('http') || path.startsWith('data:')) {
-      return path;
-    }
-    return `${environment.fileServerUrl}${path}`;
-  }
+  // Product images are resolved by ProductThumbComponent
+  // (uploaded picturePath > bundled 3D render by name > placeholder).
 }

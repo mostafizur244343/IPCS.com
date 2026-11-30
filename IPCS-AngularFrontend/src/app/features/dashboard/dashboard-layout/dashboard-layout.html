@@ -84,7 +84,9 @@
         </div>
       </div>
       <div class="header-right">
+        <app-telegram-share></app-telegram-share>
         <app-language-switcher></app-language-switcher>
+        <app-theme-switcher></app-theme-switcher>
         <div class="user-profile">
           <div class="user-info text-right">
             <div class="user-name">{{ currentUser.name }}</div>
@@ -199,6 +201,14 @@
     align-items: center;
     justify-content: space-between;
     background: rgba(255, 255, 255, 0.8);
+    /* Stacking: the .glass backdrop-filter creates a stacking context,
+       so without this the header's dropdowns (theme switcher) would
+       paint BELOW the animated page content (.page-container children
+       keep a transform from their entrance animation). Relative + z-10
+       lifts the whole header above the content, below sidebar (100)
+       and modals (1000). */
+    position: relative;
+    z-index: 10;
   }
   
   .search-bar {
@@ -212,6 +222,7 @@
   .search-bar input { background: none; border: none; outline: none; width: 100%; font-size: 14px; }
   
   .user-profile { display: flex; align-items: center; gap: 16px; }
+  .header-right { display: flex; align-items: center; gap: 14px; }
   .user-name { font-weight: 600; font-size: 14px; }
   .user-role { font-size: 12px; color: var(--text-muted); }
   

@@ -61,7 +61,7 @@
           <div class="luxury-dropdown animate-slide-down" *ngIf="searchResults.length > 0">
             <div *ngFor="let p of searchResults" class="search-item" (click)="addProduct(p)">
               <div class="product-identity">
-                <div class="initial-box">{{ p.productName.charAt(0) }}</div>
+                <app-product-thumb [name]="p.productName" [picturePath]="p.picturePath" [size]="40" fallback="initial"></app-product-thumb>
                 <div class="name-sku">
                   <span class="full-name">{{ p.productName }}</span>
                   <span class="sub-sku">SKU: {{ p.sku || 'N/A' }}</span>
@@ -95,8 +95,13 @@
             <tbody>
               <tr *ngFor="let item of purchase.purchaseDetails; let i = index" class="item-row">
                 <td class="product-name-cell">
-                  <strong>{{ item.productName }}</strong>
-                  <small>{{ item.sku }}</small>
+                  <div class="product-cell-wrap">
+                    <app-product-thumb [name]="item.productName" [size]="40"></app-product-thumb>
+                    <div class="product-name-text">
+                      <strong>{{ item.productName }}</strong>
+                      <small>{{ item.sku }}</small>
+                    </div>
+                  </div>
                 </td>
                 <td><input type="text" [(ngModel)]="item.batchNo" class="table-input" [placeholder]="'purchase.form.batchPlaceholder' | translate"></td>
                 <td><input type="date" [(ngModel)]="item.expiryDate" class="table-input"></td>
@@ -377,6 +382,9 @@
   .search-item:hover { background: #f8fafc; }
   .product-identity { display: flex; gap: 16px; align-items: center; }
   .initial-box { width: 40px; height: 40px; background: #f1f5f9; color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .product-cell-wrap { display: flex; gap: 12px; align-items: center; }
+  .product-name-text { display: flex; flex-direction: column; }
+  .product-name-text small { color: #64748b; }
   .name-sku { display: flex; flex-direction: column; }
   .full-name { font-weight: 700; color: #1e293b; }
   .sub-sku { font-size: 12px; color: #64748b; font-family: monospace; }

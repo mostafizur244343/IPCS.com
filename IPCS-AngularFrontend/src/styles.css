@@ -656,6 +656,11 @@ p { color: var(--text-muted); }
   position: relative;
   z-index: 5;
 }
+.login-shell .topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
 .login-shell .brand {
   display: inline-flex;
   align-items: center;
@@ -888,6 +893,54 @@ p { color: var(--text-muted); }
 }
 .login-shell .w-full { width: 100%; }
 
+/* Success message (signup / reset): green counterpart of .error-msg */
+.login-shell .success-msg {
+  background: #F0FDF4;
+  color: #15803D;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-top: 12px;
+  text-align: center;
+  border: 1px solid #BBF7D0;
+  animation: pc-error-in 0.2s ease-out both;
+}
+
+/* Switch links under auth cards (sign up / back to sign in) */
+.login-shell .auth-switch {
+  margin-top: 12px;
+  text-align: center;
+  color: #818477;
+  font-size: 11px;
+}
+.login-shell .auth-switch a {
+  color: #137d55;
+  font-weight: 700;
+  text-decoration: none;
+}
+.login-shell .auth-switch a:hover { text-decoration: underline; }
+
+/* Link-styled button (resend code) */
+.login-shell .link-button {
+  padding: 0;
+  border: 0;
+  color: #137d55;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.login-shell .link-button:hover:not(:disabled) { text-decoration: underline; }
+.login-shell .link-button:disabled { color: #a8b3aa; cursor: not-allowed; }
+
+/* Explanatory paragraph on the forgot-password card */
+.login-shell .auth-text {
+  margin: 0 0 4px;
+  color: #818477;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 /* --- Demo credentials note: text byte-identical --- */
 .login-shell .demo-box {
   display: flex;
@@ -1002,4 +1055,2438 @@ p { color: var(--text-muted); }
   .login-shell .demo-box p { font-size: 10px; }
   .login-shell .secure-note { display: none; }
   .login-shell .bottom-bar { display: none; }
+}
+
+/* ==========================================================================
+   SEASON THEMES — ছয় ঋতু (2026-11-30)
+   A seasonal skin over the Atelier base, driven by ThemeService:
+   the service sets `data-theme` on <html> (grishmo/borsha/shorot/
+   hemonto/sheet/bosonto), and these rules tint the app from there.
+   The Atelier design is untouched — themes only shift the accent,
+   the page background tint and the login glows, and add the ambient
+   effects layer (see ThemeEffectsComponent). The app NEVER goes dark:
+   every season keeps a light, airy background.
+   Theme changes cross-fade (background-color transition below).
+   ========================================================================== */
+
+/* --- Per-season accent + background tint (overrides :root) ---
+   v4: tints are deeper/more saturated so the season reads clearly
+   through the clearer scene — still light, the app never darkens. */
+html[data-theme="grishmo"] {
+  --primary: #b45309; --primary-dark: #92400e; --primary-light: #f59e0b;
+  --accent: #ea580c; --background: #fbeecb;
+}
+html[data-theme="borsha"] {
+  --primary: #0369a1; --primary-dark: #075985; --primary-light: #38bdf8;
+  --accent: #0284c7; --background: #d8e8f3;
+}
+html[data-theme="shorot"] {
+  --primary: #0e7490; --primary-dark: #155e75; --primary-light: #22d3ee;
+  --accent: #f59e0b; --background: #d8efec;
+}
+html[data-theme="hemonto"] {
+  --primary: #a16207; --primary-dark: #854d0e; --primary-light: #eab308;
+  --accent: #ca8a04; --background: #f8e6ba;
+}
+html[data-theme="sheet"] {
+  --primary: #475569; --primary-dark: #334155; --primary-light: #94a3b8;
+  --accent: #0284c7; --background: #dbe3ea;
+}
+html[data-theme="bosonto"] {
+  --primary: #be185d; --primary-dark: #9d174d; --primary-light: #f472b6;
+  --accent: #db2777; --background: #f7d9e5;
+}
+
+/* --- Page shells turn transparent in season themes (smooth cross-fade) ---
+   The scene layer sits BEHIND all content (z-index -1), so the shells
+   must not hide it — the seasonal tint moves to <body>, under the scene.
+   Text paints above the scene and is crisp on its own; glass cards blur
+   the scene beneath them. */
+.app-layout, .login-shell { transition: background-color 0.45s ease; }
+html[data-theme="grishmo"] body { background: #fbeecb; }
+html[data-theme="borsha"] body { background: #d8e8f3; }
+html[data-theme="shorot"] body { background: #d8efec; }
+html[data-theme="hemonto"] body { background: #f8e6ba; }
+html[data-theme="sheet"] body { background: #dbe3ea; }
+html[data-theme="bosonto"] body { background: #f7d9e5; }
+html:not([data-theme="simple"]) .app-layout,
+html:not([data-theme="simple"]) .login-shell { background: transparent; }
+
+/* --- Login shell: same Atelier layout, seasonal glows (v4: a touch stronger) --- */
+html[data-theme="grishmo"] .login-shell .glow-one { background: radial-gradient(circle, rgba(245, 158, 11, 0.34), transparent 70%); }
+html[data-theme="grishmo"] .login-shell .glow-two { background: radial-gradient(circle, rgba(234, 88, 12, 0.26), transparent 70%); }
+html[data-theme="borsha"] .login-shell .glow-one { background: radial-gradient(circle, rgba(2, 132, 199, 0.28), transparent 70%); }
+html[data-theme="borsha"] .login-shell .glow-two { background: radial-gradient(circle, rgba(100, 116, 139, 0.28), transparent 70%); }
+html[data-theme="shorot"] .login-shell .glow-one { background: radial-gradient(circle, rgba(34, 211, 238, 0.26), transparent 70%); }
+html[data-theme="shorot"] .login-shell .glow-two { background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%); }
+html[data-theme="hemonto"] .login-shell .glow-one { background: radial-gradient(circle, rgba(234, 179, 8, 0.32), transparent 70%); }
+html[data-theme="hemonto"] .login-shell .glow-two { background: radial-gradient(circle, rgba(202, 138, 4, 0.24), transparent 70%); }
+html[data-theme="sheet"] .login-shell .glow-one { background: radial-gradient(circle, rgba(148, 163, 184, 0.32), transparent 70%); }
+html[data-theme="sheet"] .login-shell .glow-two { background: radial-gradient(circle, rgba(2, 132, 199, 0.22), transparent 70%); }
+html[data-theme="bosonto"] .login-shell .glow-one { background: radial-gradient(circle, rgba(244, 114, 182, 0.30), transparent 70%); }
+html[data-theme="bosonto"] .login-shell .glow-two { background: radial-gradient(circle, rgba(190, 24, 93, 0.22), transparent 70%); }
+
+/* --- Ambient effects layer (ThemeEffectsComponent) ---
+   Particles are small, translucent and slow; the layer is fixed,
+   click-through and sits BEHIND all content (z-index -1, page shells
+   transparent in season themes) — the scene and animation live in
+   the background, never veiling text. Transform-only animations
+   keep it cheap. The global prefers-reduced-motion rule above
+   stills all of it. */
+.theme-fx span { position: absolute; display: block; will-change: transform; }
+
+.theme-fx .fx-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fx-glow-pulse 9s ease-in-out infinite;
+}
+@keyframes fx-glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+.theme-fx .fx-glow-a { width: 44vw; height: 44vw; right: -14vw; top: -12vw; }
+.theme-fx .fx-glow-b { width: 36vw; height: 36vw; left: -12vw; bottom: -14vw; animation-delay: -4.5s; }
+html[data-theme="grishmo"] .theme-fx .fx-glow-a { background: radial-gradient(circle, rgba(245, 158, 11, 0.38), transparent 70%); }
+html[data-theme="grishmo"] .theme-fx .fx-glow-b { background: radial-gradient(circle, rgba(234, 88, 12, 0.26), transparent 70%); }
+html[data-theme="borsha"] .theme-fx .fx-glow-a { background: radial-gradient(circle, rgba(100, 116, 139, 0.36), transparent 70%); }
+html[data-theme="borsha"] .theme-fx .fx-glow-b { background: radial-gradient(circle, rgba(2, 132, 199, 0.26), transparent 70%); }
+html[data-theme="shorot"] .theme-fx .fx-glow-a { background: radial-gradient(circle, rgba(34, 211, 238, 0.30), transparent 70%); }
+html[data-theme="shorot"] .theme-fx .fx-glow-b { background: radial-gradient(circle, rgba(255, 255, 255, 0.6), transparent 70%); }
+html[data-theme="hemonto"] .theme-fx .fx-glow-a { background: radial-gradient(circle, rgba(234, 179, 8, 0.38), transparent 70%); }
+html[data-theme="hemonto"] .theme-fx .fx-glow-b { background: radial-gradient(circle, rgba(202, 138, 4, 0.26), transparent 70%); }
+html[data-theme="sheet"] .theme-fx .fx-glow-a { background: radial-gradient(circle, rgba(226, 232, 240, 0.7), transparent 70%); }
+html[data-theme="sheet"] .theme-fx .fx-glow-b { background: radial-gradient(circle, rgba(148, 163, 184, 0.36), transparent 70%); }
+html[data-theme="bosonto"] .theme-fx .fx-glow-a { background: radial-gradient(circle, rgba(244, 114, 182, 0.34), transparent 70%); }
+html[data-theme="bosonto"] .theme-fx .fx-glow-b { background: radial-gradient(circle, rgba(190, 24, 93, 0.24), transparent 70%); }
+
+/* বর্ষা: falling rain streaks */
+.theme-fx .fx-rain {
+  top: -18px;
+  width: 1.5px; height: 15px;
+  background: linear-gradient(to bottom, transparent, rgba(2, 132, 199, 0.55));
+  animation: fx-rain-fall 1s linear infinite;
+}
+@keyframes fx-rain-fall {
+  from { transform: translateY(-4vh); }
+  to { transform: translateY(108vh); }
+}
+
+/* বর্ষা + শরৎ: soft clouds drifting across the top */
+.theme-fx .fx-cloud {
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  filter: blur(7px);
+  animation: fx-drift 90s linear infinite;
+}
+html[data-theme="borsha"] .theme-fx .fx-cloud { background: rgba(203, 213, 225, 0.75); }
+@keyframes fx-drift {
+  from { transform: translateX(-32vw); }
+  to { transform: translateX(115vw); }
+}
+
+/* হেমন্ত: golden leaves falling with a sway */
+.theme-fx .fx-leaf {
+  top: -20px;
+  border-radius: 60% 4px 60% 4px;
+  background: linear-gradient(135deg, #facc15, #ca8a04);
+  animation: fx-leaf-fall 11s linear infinite;
+}
+@keyframes fx-leaf-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  25% { transform: translate3d(14px, 25vh, 0) rotate(95deg); }
+  50% { transform: translate3d(-10px, 52vh, 0) rotate(190deg); }
+  75% { transform: translate3d(12px, 78vh, 0) rotate(285deg); }
+  100% { transform: translate3d(0, 108vh, 0) rotate(360deg); }
+}
+
+/* বসন্ত: pink/red petals drifting down */
+.theme-fx .fx-petal {
+  top: -16px;
+  border-radius: 50% 50% 50% 4px;
+  background: radial-gradient(circle at 35% 35%, #fbcfe8, #db2777);
+  animation: fx-petal-fall 13s linear infinite;
+}
+@keyframes fx-petal-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  30% { transform: translate3d(-16px, 30vh, 0) rotate(120deg); }
+  60% { transform: translate3d(12px, 62vh, 0) rotate(230deg); }
+  100% { transform: translate3d(-4px, 108vh, 0) rotate(330deg); }
+}
+
+/* শীত: slow banks of pale fog */
+.theme-fx .fx-fog {
+  height: 130px;
+  width: 55vw;
+  border-radius: 50%;
+  background: rgba(226, 232, 240, 0.55);
+  filter: blur(28px);
+  animation: fx-fog-drift 90s ease-in-out infinite alternate;
+}
+@keyframes fx-fog-drift {
+  from { transform: translateX(-12vw); }
+  to { transform: translateX(14vw); }
+}
+
+/* গ্রীষ্ম: warm sparks rising in the sunlit corner */
+.theme-fx .fx-spark {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a, #f59e0b);
+  animation: fx-rise 7s ease-in-out infinite;
+}
+@keyframes fx-rise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  25% { opacity: 0.8; }
+  100% { transform: translateY(-46px) scale(1.15); opacity: 0; }
+}
+
+/* --- v2: real seasonal scenes (image + animation) ---
+   .fx-scene is the painted watercolor scene for the active season,
+   faint under a light cream wash (.fx-wash) so the app stays fully
+   usable — the scene is felt, never in the way. The wash keeps text
+   contrast; the scene slowly pans (Ken Burns) for a living feel. */
+.theme-fx .fx-scene {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.74;
+  animation: fx-scene-pan 48s ease-in-out infinite alternate;
+}
+@keyframes fx-scene-pan {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.07) translate(-1.2%, 1%); }
+}
+html[data-theme="grishmo"] .theme-fx .fx-scene { background-image: url('/assets/seasons/grishmo.webp'); }
+html[data-theme="borsha"] .theme-fx .fx-scene { background-image: url('/assets/seasons/borsha.webp'); }
+html[data-theme="shorot"] .theme-fx .fx-scene { background-image: url('/assets/seasons/shorot.webp'); }
+html[data-theme="hemonto"] .theme-fx .fx-scene { background-image: url('/assets/seasons/hemonto.webp'); }
+html[data-theme="sheet"] .theme-fx .fx-scene { background-image: url('/assets/seasons/sheet.webp'); }
+html[data-theme="bosonto"] .theme-fx .fx-scene { background-image: url('/assets/seasons/bosonto.webp'); }
+
+.theme-fx .fx-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 253, 247, 0.18),
+    rgba(255, 253, 247, 0.12) 55%,
+    rgba(255, 253, 247, 0.16)
+  );
+}
+
+/* --- v3: clearer scenes + frosted-glass cards & buttons ---
+   Scenes are clearer now (scene opacity 0.6, lighter wash), and the
+   cards/buttons are frosted glass in season themes only: the scene
+   and its animation show through them softly, while text stays fully
+   readable. 'simple' mode (data-theme="simple") gets none of this —
+   the original Atelier look, untouched. */
+html[data-theme="simple"] .theme-fx { display: none; }
+
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  background: rgba(255, 253, 247, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  backdrop-filter: blur(20px) saturate(1.15);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+html:not([data-theme="simple"]) .login-shell .demo-box {
+  background: rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+/* v3 (removed): the earlier light veil behind the editorial column,
+   the text-shadow halo on the headline, and the topbar/bottom-bar
+   fades. With the scene layer now BEHIND all content (z-index -1)
+   the dark text paints above the scene and is crisp on its own —
+   the veil only dimmed the scene for no reason. Deleted, not re-tuned. */
+/* Dashboard + feature cards, stat cards, action buttons, sidebar,
+   search bar and the theme menu go frosted glass in season themes,
+   so the scene breathes through them — but near-solid enough that
+   every label and number stays crisp. */
+html:not([data-theme="simple"]) .card,
+html:not([data-theme="simple"]) .stat-card,
+html:not([data-theme="simple"]) .premium-card,
+html:not([data-theme="simple"]) .action-btn {
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+html:not([data-theme="simple"]) .sidebar {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+html:not([data-theme="simple"]) .search-bar {
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .theme-menu {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html:not([data-theme="simple"]) .btn-secondary {
+  background: rgba(255, 255, 255, 0.66);
+  /* v4 fix: some pages redefine .btn-secondary dark grey with WHITE
+     text (product-list, payment-method-list). The glass rule wins on
+     background, so the label must go dark here or it is unreadable. */
+  color: var(--text-main);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .input-group input,
+html:not([data-theme="simple"]) .input-group select,
+html:not([data-theme="simple"]) .input-group textarea {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* v3 (removed): the halo behind the dashboard welcome heading and
+   clock. Same reason as the login editorial veil — with the scene
+   behind all content the text is crisp on its own. */
+html:not([data-theme="simple"]) .current-time {
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Primary buttons: a slow light sheen sweeps across, so the button
+   itself feels alive in season themes. The solid colour is kept —
+   glass would wash out the white label. */
+html:not([data-theme="simple"]) .btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+html:not([data-theme="simple"]) .btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 0; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: translateX(-180%) skewX(-18deg);
+  animation: fx-sheen 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes fx-sheen {
+  0% { transform: translateX(-180%) skewX(-18deg); }
+  55%, 100% { transform: translateX(340%) skewX(-18deg); }
+}
+
+/* বর্ষা: a sunbeam that breaks through the clouds now and then */
+.theme-fx .fx-sunbreak {
+  position: absolute;
+  top: -18vw;
+  right: -8vw;
+  width: 52vw;
+  height: 52vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.5), rgba(245, 158, 11, 0.22) 45%, transparent 70%);
+  opacity: 0;
+  animation: fx-sunbreak 16s ease-in-out infinite;
+}
+@keyframes fx-sunbreak {
+  0%, 55% { opacity: 0; }
+  68%, 80% { opacity: 0.85; }
+  95%, 100% { opacity: 0; }
+}
+
+/* হেমন্ত: kash-flower tufts swaying along the bottom edge */
+.theme-fx .fx-kash {
+  bottom: -8px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.95), rgba(254, 243, 199, 0.75));
+  filter: blur(1px);
+  transform-origin: bottom center;
+  animation: fx-kash-sway 5s ease-in-out infinite alternate;
+}
+@keyframes fx-kash-sway {
+  from { transform: rotate(-3deg) skewX(-2deg); }
+  to { transform: rotate(3deg) skewX(2deg); }
+}
+
+/* বসন্ত: birds flying across the sky */
+.theme-fx .fx-bird {
+  position: absolute;
+  width: 34px;
+  height: 14px;
+  color: #475569;
+  animation: fx-bird-fly 26s linear infinite;
+}
+@keyframes fx-bird-fly {
+  0% { transform: translate(-6vw, 0); }
+  25% { transform: translate(24vw, -14px); }
+  50% { transform: translate(52vw, 4px); }
+  75% { transform: translate(80vw, -10px); }
+  100% { transform: translate(112vw, 0); }
+}
+
+/* ==========================================================================
+   v4 — ALL pages go glass (2026-11-30 ~21:25, user feedback on v3)
+   Every remaining opaque surface becomes frosted glass in season
+   themes, so the scene + animation show through on EVERY page —
+   login, dashboard, product list, sales, purchase, returns, setup,
+   reports, trash — while text stays readable. Only 'simple' mode
+   keeps the original solid Atelier look.
+
+   How it works: these global rules are scoped with
+   `html:not([data-theme="simple"])`, whose specificity (0,2,1) beats
+   the components' own encapsulated rules (0,2,0) — even the ones
+   redefined inside each feature's inline <style> block — so one
+   block here glasses the whole app without touching 33 files.
+   backdrop-filter blur keeps labels crisp over the moving scene.
+
+   Deliberately NOT glassed (readability first):
+   - product thumbnails (.product-thumb, .table-image,
+     .detail-value.image-val): the 3D product photo keeps its own
+     light backdrop so the scene never washes the medicine out.
+   - solid action buttons (.btn-primary, .submit-btn, .btn-modern-
+     primary, .btn-primary-action): white labels stay on solid colour.
+   - validation error fills (.ng-invalid, .field-error, .error-alert):
+     the red tint must stay loud so a mistake is never missed.
+   ========================================================================== */
+
+/* --- v4: header glass (the .glass top bar) ---
+   NOTE: no separate .glass rule here — .glass is only on the header,
+   the sidebar and the clock, and each already has its own value
+   below (.top-header 0.68, .sidebar 0.72, .current-time 0.7); a
+   blanket .glass rule would clobber those. */
+html:not([data-theme="simple"]) .top-header {
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* --- v4: tables — glass header, transparent rows, soft alternating veil ---
+   The header background carries !important: the feature pages redefine
+   `.pos-table th` / `.items-table th` / `.return-table th` inside their
+   own <style> blocks, and Angular's encapsulation gives those local
+   rules two attribute selectors (0,3,1) — higher than this global
+   rule (0,2,2). !important is the honest way to win a theme layer. */
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .return-table th {
+  background: rgba(255, 255, 255, 0.55) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom-color: rgba(226, 232, 240, 0.6);
+}
+html:not([data-theme="simple"]) .data-table td,
+html:not([data-theme="simple"]) .items-table td,
+html:not([data-theme="simple"]) .pos-table td,
+html:not([data-theme="simple"]) .return-table td {
+  background: transparent;
+}
+html:not([data-theme="simple"]) .data-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .items-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .pos-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .return-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.28);
+}
+html:not([data-theme="simple"]) .data-table tr:hover td,
+html:not([data-theme="simple"]) .items-table tr:hover td,
+html:not([data-theme="simple"]) .pos-table tr:hover td,
+html:not([data-theme="simple"]) .return-table tr:hover td {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* --- v4: search pickers / dropdowns (sales, purchase, transfers) --- */
+html:not([data-theme="simple"]) .search-results-dropdown,
+html:not([data-theme="simple"]) .luxury-dropdown,
+html:not([data-theme="simple"]) .search-dropdown {
+  background: rgba(255, 253, 247, 0.80);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+html:not([data-theme="simple"]) .search-result-item:hover,
+html:not([data-theme="simple"]) .search-item:hover,
+html:not([data-theme="simple"]) .search-dropdown .item:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+html:not([data-theme="simple"]) .search-dropdown.empty .item:hover {
+  background: transparent;
+}
+
+/* --- v4: search bars, wrappers and filter selects --- */
+html:not([data-theme="simple"]) .search-box {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .search-wrapper,
+html:not([data-theme="simple"]) .search-glass-group {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html:not([data-theme="simple"]) .search-input-wrapper {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.62);
+}
+html:not([data-theme="simple"]) .filter-select,
+html:not([data-theme="simple"]) .form-select,
+html:not([data-theme="simple"]) .filter-section select,
+html:not([data-theme="simple"]) .branch-selector select,
+html:not([data-theme="simple"]) .filter-controls select {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* bare selects (product-form, setup pages) — same glass, keeps focus ring */
+html:not([data-theme="simple"]) select {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+html:not([data-theme="simple"]) .input-group input:focus,
+html:not([data-theme="simple"]) .input-group select:focus,
+html:not([data-theme="simple"]) .input-group textarea:focus,
+html:not([data-theme="simple"]) .input-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+/* --- v4: modals --- */
+html:not([data-theme="simple"]) .modal-content {
+  background: rgba(255, 253, 247, 0.80);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  backdrop-filter: blur(20px) saturate(1.15);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* --- v4: icon buttons, back buttons, theme-menu buttons --- */
+html:not([data-theme="simple"]) .icon-btn {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.78);
+}
+html:not([data-theme="simple"]) .icon-btn.info:hover {
+  background: rgba(240, 253, 250, 0.75);
+}
+html:not([data-theme="simple"]) .icon-btn.delete:hover,
+html:not([data-theme="simple"]) .icon-btn.cancel:hover {
+  background: rgba(254, 242, 242, 0.75);
+}
+html:not([data-theme="simple"]) .icon-btn.success:hover,
+html:not([data-theme="simple"]) .icon-btn.save:hover,
+html:not([data-theme="simple"]) .icon-btn.restore:hover {
+  background: rgba(220, 252, 231, 0.75);
+}
+html:not([data-theme="simple"]) .icon-btn.edit:hover {
+  background: rgba(239, 246, 255, 0.75);
+}
+html:not([data-theme="simple"]) .back-btn {
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .back-btn:hover {
+  background: rgba(240, 253, 250, 0.7);
+}
+html:not([data-theme="simple"]) .btn-secondary:hover {
+  background: rgba(248, 250, 252, 0.7);
+}
+html:not([data-theme="simple"]) .theme-menu button:hover {
+  background: rgba(240, 253, 250, 0.7);
+}
+html:not([data-theme="simple"]) .theme-menu button.active {
+  background: rgba(204, 251, 241, 0.7);
+}
+
+/* --- v4: sidebar navigation --- */
+html:not([data-theme="simple"]) .nav-link:hover {
+  background: rgba(240, 253, 250, 0.6);
+}
+html:not([data-theme="simple"]) .nav-link.active {
+  background: linear-gradient(90deg, rgba(204, 251, 241, 0.7), rgba(240, 253, 250, 0.7));
+}
+html:not([data-theme="simple"]) .toggle-btn:hover {
+  background: rgba(241, 245, 249, 0.6);
+}
+
+/* --- v4: chips, badges and small pills (translucent, hue kept) --- */
+html:not([data-theme="simple"]) .stock-badge,
+html:not([data-theme="simple"]) .type-badge,
+html:not([data-theme="simple"]) .badge-role,
+html:not([data-theme="simple"]) .status-badge,
+html:not([data-theme="simple"]) .status-pill,
+html:not([data-theme="simple"]) .date-badge,
+html:not([data-theme="simple"]) .shipment-tag,
+html:not([data-theme="simple"]) .rule-badge,
+html:not([data-theme="simple"]) .badge,
+html:not([data-theme="simple"]) .balance-badge.text-muted {
+  background: rgba(241, 245, 249, 0.65);
+}
+html:not([data-theme="simple"]) .status-badge.paid,
+html:not([data-theme="simple"]) .type-badge.purchase,
+html:not([data-theme="simple"]) .status-pill.paid,
+html:not([data-theme="simple"]) .balance-badge.positive,
+html:not([data-theme="simple"]) .stock-badge:not(.low) {
+  background: rgba(220, 252, 231, 0.65);
+}
+html:not([data-theme="simple"]) .status-badge.due,
+html:not([data-theme="simple"]) .stock-badge.low,
+html:not([data-theme="simple"]) .type-badge.adjustment,
+html:not([data-theme="simple"]) .status-pill.due,
+html:not([data-theme="simple"]) .balance-badge.negative,
+html:not([data-theme="simple"]) .date-badge.expired {
+  background: rgba(254, 226, 226, 0.65);
+}
+html:not([data-theme="simple"]) .status-badge.partial,
+html:not([data-theme="simple"]) .status-pill.partial {
+  background: rgba(254, 249, 195, 0.65);
+}
+html:not([data-theme="simple"]) .type-badge.sales,
+html:not([data-theme="simple"]) .status-badge.in-transit,
+html:not([data-theme="simple"]) .badge-digital {
+  background: rgba(224, 242, 254, 0.65);
+}
+html:not([data-theme="simple"]) .alert-item.warning {
+  background: rgba(255, 251, 235, 0.6);
+}
+html:not([data-theme="simple"]) .alert-item.danger {
+  background: rgba(254, 242, 242, 0.6);
+}
+html:not([data-theme="simple"]) .alert-item.info {
+  background: rgba(240, 253, 244, 0.6);
+}
+
+/* --- v4: coloured icon circles (dashboard stat cards, reports) --- */
+html:not([data-theme="simple"]) .blue .icon-circle,
+html:not([data-theme="simple"]) .stat-box.blue .icon {
+  background: rgba(224, 242, 254, 0.7);
+}
+html:not([data-theme="simple"]) .teal .icon-circle {
+  background: rgba(240, 253, 244, 0.7);
+}
+html:not([data-theme="simple"]) .amber .icon-circle {
+  background: rgba(255, 251, 235, 0.7);
+}
+html:not([data-theme="simple"]) .red .icon-circle,
+html:not([data-theme="simple"]) .stat-box.red .icon {
+  background: rgba(254, 242, 242, 0.7);
+}
+html:not([data-theme="simple"]) .stat-box.orange .icon {
+  background: rgba(255, 237, 213, 0.7);
+}
+html:not([data-theme="simple"]) .action-btn .icon,
+html:not([data-theme="simple"]) .role-icon {
+  background: rgba(240, 253, 250, 0.7);
+}
+html:not([data-theme="simple"]) .user-avatar {
+  background: rgba(224, 242, 254, 0.7);
+}
+
+/* --- v4: form cards, section headers, summary strips --- */
+html:not([data-theme="simple"]) .form-card-modern {
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+html:not([data-theme="simple"]) .input-wrapper input {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .modern-upload-wrapper {
+  background: rgba(255, 255, 255, 0.55);
+}
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .module-header {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .perm-row:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .due-display-card {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .due-display-card.has-due {
+  background: rgba(255, 241, 242, 0.6);
+}
+html:not([data-theme="simple"]) .stat-box {
+  background: rgba(255, 255, 255, 0.55);
+}
+html:not([data-theme="simple"]) .stat-box.success.active {
+  background: rgba(220, 252, 231, 0.6);
+}
+html:not([data-theme="simple"]) .extra-charge-box {
+  background: rgba(254, 242, 242, 0.6);
+}
+html:not([data-theme="simple"]) .clear-search-btn,
+html:not([data-theme="simple"]) .initial-box {
+  background: rgba(241, 245, 249, 0.65);
+}
+html:not([data-theme="simple"]) .remove-btn {
+  background: rgba(254, 242, 242, 0.65);
+}
+html:not([data-theme="simple"]) .delete-row {
+  background: rgba(254, 226, 226, 0.65);
+}
+html:not([data-theme="simple"]) .loading-overlay {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* --- v4 fix: picker dropdowns must stay clickable ---
+   backdrop-filter on .card creates a stacking context, which traps
+   the dropdown's z-index inside its own card — the items-table card
+   below then paints OVER the dropdown (v3 regression: the sales
+   picker could not be clicked at all). Lifting the card that holds
+   the search above its auto-z siblings restores the click; z-index 5
+   stays below the header (10) and the modal (1000). */
+html:not([data-theme="simple"]) .search-card,
+html:not([data-theme="simple"]) .product-selection-card {
+  position: relative;
+  z-index: 5;
+}
+
+/* --- v4: SweetAlert popups (error/info dialogs the API shows) --- */
+html:not([data-theme="simple"]) .swal2-popup {
+  background: rgba(255, 253, 247, 0.88) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* ==========================================================================
+   v5 — TRUE glass (2026-11-30 ~21:55, user feedback on the v4 preview)
+   The user looked at the v4 preview on their phone: the login card still
+   felt "hard" — the nature/animation behind it barely showed. v4's card
+   was 0.72 opaque cream (confirmed in the preview too: card 0.72 in
+   season mode, 0.90 in the default Simple mode; pills 0.42, inputs 0.60,
+   Sign in gradient 0.82). v5 makes the card, buttons and inputs
+   genuinely transparent — card ~0.5, pills ~0.4, inputs ~0.45 — while
+   keeping every surface recognisable as what it is: a clear white
+   border + soft shadow + light tint + strong backdrop blur do the job
+   the solid fill used to do. Text stays dark and crisp; focus states
+   go a touch more solid so typing stays comfortable. 'simple' mode
+   keeps the original solid Atelier look, untouched.
+
+   This section sits last, so on equal specificity it wins over the
+   v3/v4 values above. v4 deliberately kept .btn-primary solid ("glass
+   would wash out the white label") — v5 reverses that for the Sign in
+   button: a tinted green glass keeps the white label readable because
+   the teal stays dark enough at 0.62–0.68 over a light scene.
+
+   Deliberately NOT glassed (readability/semantics first):
+   - .submit-btn on purchase/return forms: the solid colour carries
+     meaning there (teal = save, red = return) and each page defines
+     its own background in an inline <style> block — a global teal
+     glass would turn the red return button teal.
+   - product thumbnails (.product-thumb, .table-image,
+     .detail-value.image-val): the 3D product photo keeps its own
+     light backdrop (unchanged from v4).
+   - validation error fills (.ng-invalid, .field-error, .error-alert):
+     the red tint must stay loud (unchanged from v4).
+   ========================================================================== */
+
+/* --- v5: login card — truly transparent, but still a card --- */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  background: rgba(255, 253, 247, 0.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.15);
+  backdrop-filter: blur(24px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* --- v5: login inputs + demo note --- */
+html:not([data-theme="simple"]) .login-shell .input-wrap {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.55);
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap input::placeholder {
+  color: #7d8a7f;
+}
+html:not([data-theme="simple"]) .login-shell .demo-box {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* --- v5: Sign in + every primary button — tinted green glass ---
+   White label stays readable: the teal gradient is still dark enough
+   at 0.62–0.68 over a light watercolor scene. The v3 sheen sweep
+   (::after) keeps running on top of the glass. */
+html:not([data-theme="simple"]) .btn-primary {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.62), rgba(13, 92, 86, 0.68));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.28);
+}
+/* v5 fix (found by the v5 probe): the login Sign in button has its OWN
+   rule, `.login-shell .submit-button` (solid #294c36), and its
+   `:disabled` rule (beige #D9D6C9, specificity 0,3,0) beats the generic
+   .btn-primary glass above. Glass it directly, both states — the
+   disabled state stays paler so it still reads as disabled. */
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.62), rgba(13, 92, 86, 0.68));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.28);
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.35), rgba(13, 92, 86, 0.4));
+  color: rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+}
+
+/* --- v5: secondary / icon / back / modern-secondary buttons — deeper glass --- */
+html:not([data-theme="simple"]) .btn-secondary {
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+html:not([data-theme="simple"]) .btn-secondary:hover {
+  background: rgba(248, 250, 252, 0.55);
+}
+html:not([data-theme="simple"]) .icon-btn {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+html:not([data-theme="simple"]) .icon-btn.info:hover {
+  background: rgba(240, 253, 250, 0.6);
+}
+html:not([data-theme="simple"]) .icon-btn.delete:hover,
+html:not([data-theme="simple"]) .icon-btn.cancel:hover {
+  background: rgba(254, 242, 242, 0.6);
+}
+html:not([data-theme="simple"]) .icon-btn.success:hover,
+html:not([data-theme="simple"]) .icon-btn.save:hover,
+html:not([data-theme="simple"]) .icon-btn.restore:hover {
+  background: rgba(220, 252, 231, 0.6);
+}
+html:not([data-theme="simple"]) .icon-btn.edit:hover {
+  background: rgba(239, 246, 255, 0.6);
+}
+html:not([data-theme="simple"]) .back-btn {
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .back-btn:hover {
+  background: rgba(240, 253, 250, 0.55);
+}
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* --- v5: theme pills + language pills — glass, still clearly buttons ---
+   The menu buttons were already transparent; their hover/active fills
+   go from 0.7 down to ~0.4 so the scene shows through the open menu.
+   The trigger pill and the EN/বাংলা toggle get a glass fill + border. */
+html:not([data-theme="simple"]) .theme-menu {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+/* v5 fix (found by the v5 probe): the theme-menu buttons' component
+   styles carry TWO Angular encapsulation attributes
+   (.theme-menu[attr] button.active[attr] = 0,4,1), which beat the plain
+   html:not(...) selector (0,3,2) — the v4 0.7 fill never applied. The
+   extra html[data-theme] attribute lifts these rules to 0,4,2. */
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover {
+  background: rgba(240, 253, 250, 0.4);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active {
+  background: rgba(204, 251, 241, 0.45);
+}
+html:not([data-theme="simple"]) .theme-btn {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+html:not([data-theme="simple"]) .lang-switcher {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active {
+  background: rgba(204, 251, 241, 0.45);
+}
+
+/* --- v5: every input + search box — deeper glass, darker placeholder --- */
+html:not([data-theme="simple"]) .input-group input,
+html:not([data-theme="simple"]) .input-group select,
+html:not([data-theme="simple"]) .input-group textarea {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html:not([data-theme="simple"]) .input-group input:focus,
+html:not([data-theme="simple"]) .input-group select:focus,
+html:not([data-theme="simple"]) .input-group textarea:focus,
+html:not([data-theme="simple"]) .input-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.55);
+}
+html:not([data-theme="simple"]) .input-wrapper input {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+html:not([data-theme="simple"]) .search-bar {
+  background: rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .search-box {
+  background: rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .search-wrapper,
+html:not([data-theme="simple"]) .search-glass-group {
+  background: rgba(255, 255, 255, 0.5);
+}
+html:not([data-theme="simple"]) .search-input-wrapper {
+  background: rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.55);
+}
+html:not([data-theme="simple"]) .filter-select,
+html:not([data-theme="simple"]) .form-select,
+html:not([data-theme="simple"]) .filter-section select,
+html:not([data-theme="simple"]) .branch-selector select,
+html:not([data-theme="simple"]) .filter-controls select {
+  background: rgba(255, 255, 255, 0.5);
+}
+html:not([data-theme="simple"]) select {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+/* placeholders must stay legible over the scene showing through */
+html:not([data-theme="simple"]) input::placeholder,
+html:not([data-theme="simple"]) textarea::placeholder {
+  color: #64748b;
+}
+
+/* ==========================================================================
+   v6 — AERO glass (2026-11-30 ~22:12, user sent Windows Aero demo photos)
+   The user sent demo photos of Windows 7 "Full Glass" / "Dark Glass"
+   (VIN STAR) themes: the window is so clear the wallpaper shows
+   through almost unblurred — car headlights, road, balloon, clouds —
+   with only a thin bright border + soft shadow defining the window.
+   v5's card (0.5 + blur 24px) still felt "hard" on the user's phone
+   because 24px blur washes the scene into a uniform light veil: even
+   50% transparent reads as solid. The Aero rule is the opposite:
+   LOW fill (15–35%) + LOW blur (8–10px, scene stays sharp) + thin
+   bright border + soft shadow. Text stays dark and crisp; focus
+   states go a touch more solid so typing stays comfortable.
+   The scene itself goes nearly full-strength too: opacity 0.9, wash
+   ~0.05, a touch of saturate/contrast so it is never foggy again.
+   'simple' mode keeps the original solid Atelier look, untouched.
+   This section sits last, so on equal specificity it wins over the
+   v3/v4/v5 values above.
+
+   Deliberately NOT glassed (same as v4/v5):
+   - .submit-btn on purchase/return forms (teal = save, red = return)
+   - product thumbnails (.product-thumb, .table-image,
+     .detail-value.image-val)
+   - validation error fills (.ng-invalid, .field-error, .error-alert)
+   ========================================================================== */
+
+/* --- v6: scenes — nearly full strength, no more fog --- */
+html:not([data-theme="simple"]) .theme-fx .fx-scene {
+  opacity: 0.9;
+  filter: saturate(1.15) contrast(1.05);
+}
+html:not([data-theme="simple"]) .theme-fx .fx-wash {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 253, 247, 0.05),
+    rgba(255, 253, 247, 0.04) 55%,
+    rgba(255, 253, 247, 0.05)
+  );
+}
+
+/* --- v6: login card — Aero glass ---
+   Fill ~0.28–0.38 (top gradient a touch brighter where the headline
+   sits), blur 10px so the scene stays SHARP through the card, 1.5px
+   bright border + inset highlight + soft shadow so it still reads
+   unmistakably as a card. */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 253, 247, 0.28));
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 32px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+/* headline stays crisp over the sharper scene */
+html:not([data-theme="simple"]) .login-shell .credential-card h2 {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
+}
+
+/* --- v6: login inputs + demo note --- */
+html:not([data-theme="simple"]) .login-shell .input-wrap {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.4);
+}
+html:not([data-theme="simple"]) .login-shell .demo-box {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* --- v6: Sign in + every primary button — Aero tinted glass ---
+   Teal tint ~0.45 so the scene shows through the button itself;
+   white label, bright border, soft shadow. Disabled stays paler. */
+html:not([data-theme="simple"]) .btn-primary {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.45), rgba(13, 92, 86, 0.5));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+}
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.45), rgba(13, 92, 86, 0.5));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.22), rgba(13, 92, 86, 0.28));
+  color: rgba(255, 255, 255, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: none;
+}
+
+/* --- v6: secondary / icon / back / modern-secondary buttons — Aero glass --- */
+html:not([data-theme="simple"]) .btn-secondary {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+html:not([data-theme="simple"]) .btn-secondary:hover {
+  background: rgba(248, 250, 252, 0.38);
+}
+html:not([data-theme="simple"]) .icon-btn {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+html:not([data-theme="simple"]) .icon-btn.info:hover {
+  background: rgba(240, 253, 250, 0.4);
+}
+html:not([data-theme="simple"]) .icon-btn.delete:hover,
+html:not([data-theme="simple"]) .icon-btn.cancel:hover {
+  background: rgba(254, 242, 242, 0.4);
+}
+html:not([data-theme="simple"]) .icon-btn.success:hover,
+html:not([data-theme="simple"]) .icon-btn.save:hover,
+html:not([data-theme="simple"]) .icon-btn.restore:hover {
+  background: rgba(220, 252, 231, 0.4);
+}
+html:not([data-theme="simple"]) .icon-btn.edit:hover {
+  background: rgba(239, 246, 255, 0.4);
+}
+html:not([data-theme="simple"]) .back-btn {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .back-btn:hover {
+  background: rgba(240, 253, 250, 0.38);
+}
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* --- v6: theme pills + language pills — Aero glass --- */
+html:not([data-theme="simple"]) .theme-menu {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover {
+  background: rgba(240, 253, 250, 0.3);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active {
+  background: rgba(204, 251, 241, 0.35);
+}
+html:not([data-theme="simple"]) .theme-btn {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+html:not([data-theme="simple"]) .lang-switcher {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active {
+  background: rgba(204, 251, 241, 0.35);
+}
+
+/* --- v6: every input + search box — Aero glass --- */
+html:not([data-theme="simple"]) .input-group input,
+html:not([data-theme="simple"]) .input-group select,
+html:not([data-theme="simple"]) .input-group textarea {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .input-group input:focus,
+html:not([data-theme="simple"]) .input-group select:focus,
+html:not([data-theme="simple"]) .input-group textarea:focus,
+html:not([data-theme="simple"]) .input-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.4);
+}
+html:not([data-theme="simple"]) .input-wrapper input {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .search-bar {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .search-box {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .search-wrapper,
+html:not([data-theme="simple"]) .search-glass-group {
+  background: rgba(255, 255, 255, 0.32);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .search-input-wrapper {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.4);
+}
+html:not([data-theme="simple"]) .filter-select,
+html:not([data-theme="simple"]) .form-select,
+html:not([data-theme="simple"]) .filter-section select,
+html:not([data-theme="simple"]) .branch-selector select,
+html:not([data-theme="simple"]) .filter-controls select {
+  background: rgba(255, 255, 255, 0.32);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) select {
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+/* --- v6: dashboard + feature cards, sidebar, header, clock — Aero glass --- */
+html:not([data-theme="simple"]) .card,
+html:not([data-theme="simple"]) .stat-card,
+html:not([data-theme="simple"]) .premium-card,
+html:not([data-theme="simple"]) .action-btn {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+html:not([data-theme="simple"]) .sidebar {
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .top-header {
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .current-time {
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* --- v6: tables — glass header, transparent rows, softer alternating veil --- */
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .return-table th {
+  background: rgba(255, 255, 255, 0.4) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom-color: rgba(226, 232, 240, 0.6);
+}
+html:not([data-theme="simple"]) .data-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .items-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .pos-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .return-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.18);
+}
+html:not([data-theme="simple"]) .data-table tr:hover td,
+html:not([data-theme="simple"]) .items-table tr:hover td,
+html:not([data-theme="simple"]) .pos-table tr:hover td,
+html:not([data-theme="simple"]) .return-table tr:hover td {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* --- v6: search pickers / dropdowns + modals — Aero glass --- */
+html:not([data-theme="simple"]) .search-results-dropdown,
+html:not([data-theme="simple"]) .luxury-dropdown,
+html:not([data-theme="simple"]) .search-dropdown {
+  background: rgba(255, 253, 247, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+html:not([data-theme="simple"]) .search-result-item:hover,
+html:not([data-theme="simple"]) .search-item:hover,
+html:not([data-theme="simple"]) .search-dropdown .item:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+html:not([data-theme="simple"]) .modal-content {
+  background: rgba(255, 253, 247, 0.5);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+/* --- v6: form cards, section headers, summary strips — Aero glass --- */
+html:not([data-theme="simple"]) .form-card-modern {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html:not([data-theme="simple"]) .modern-upload-wrapper {
+  background: rgba(255, 255, 255, 0.35);
+}
+html:not([data-theme="simple"]) .module-header {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .perm-row:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+html:not([data-theme="simple"]) .due-display-card {
+  background: rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="simple"]) .due-display-card.has-due {
+  background: rgba(255, 241, 242, 0.4);
+}
+html:not([data-theme="simple"]) .stat-box {
+  background: rgba(255, 255, 255, 0.35);
+}
+html:not([data-theme="simple"]) .stat-box.success.active {
+  background: rgba(220, 252, 231, 0.4);
+}
+html:not([data-theme="simple"]) .extra-charge-box {
+  background: rgba(254, 242, 242, 0.4);
+}
+html:not([data-theme="simple"]) .clear-search-btn,
+html:not([data-theme="simple"]) .initial-box {
+  background: rgba(241, 245, 249, 0.45);
+}
+html:not([data-theme="simple"]) .remove-btn {
+  background: rgba(254, 242, 242, 0.45);
+}
+html:not([data-theme="simple"]) .delete-row {
+  background: rgba(254, 226, 226, 0.45);
+}
+html:not([data-theme="simple"]) .loading-overlay {
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+html:not([data-theme="simple"]) .swal2-popup {
+  background: rgba(255, 253, 247, 0.7) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* --- v6: chips, badges, icon circles, sidebar nav — Aero glass (hue kept) --- */
+html:not([data-theme="simple"]) .stock-badge,
+html:not([data-theme="simple"]) .type-badge,
+html:not([data-theme="simple"]) .badge-role,
+html:not([data-theme="simple"]) .status-badge,
+html:not([data-theme="simple"]) .status-pill,
+html:not([data-theme="simple"]) .date-badge,
+html:not([data-theme="simple"]) .shipment-tag,
+html:not([data-theme="simple"]) .rule-badge,
+html:not([data-theme="simple"]) .badge,
+html:not([data-theme="simple"]) .balance-badge.text-muted {
+  background: rgba(241, 245, 249, 0.45);
+}
+html:not([data-theme="simple"]) .status-badge.paid,
+html:not([data-theme="simple"]) .type-badge.purchase,
+html:not([data-theme="simple"]) .status-pill.paid,
+html:not([data-theme="simple"]) .balance-badge.positive,
+html:not([data-theme="simple"]) .stock-badge:not(.low) {
+  background: rgba(220, 252, 231, 0.45);
+}
+html:not([data-theme="simple"]) .status-badge.due,
+html:not([data-theme="simple"]) .stock-badge.low,
+html:not([data-theme="simple"]) .type-badge.adjustment,
+html:not([data-theme="simple"]) .status-pill.due,
+html:not([data-theme="simple"]) .balance-badge.negative,
+html:not([data-theme="simple"]) .date-badge.expired {
+  background: rgba(254, 226, 226, 0.45);
+}
+html:not([data-theme="simple"]) .status-badge.partial,
+html:not([data-theme="simple"]) .status-pill.partial {
+  background: rgba(254, 249, 195, 0.45);
+}
+html:not([data-theme="simple"]) .type-badge.sales,
+html:not([data-theme="simple"]) .status-badge.in-transit,
+html:not([data-theme="simple"]) .badge-digital {
+  background: rgba(224, 242, 254, 0.45);
+}
+html:not([data-theme="simple"]) .alert-item.warning {
+  background: rgba(255, 251, 235, 0.4);
+}
+html:not([data-theme="simple"]) .alert-item.danger {
+  background: rgba(254, 242, 242, 0.4);
+}
+html:not([data-theme="simple"]) .alert-item.info {
+  background: rgba(240, 253, 244, 0.4);
+}
+html:not([data-theme="simple"]) .blue .icon-circle,
+html:not([data-theme="simple"]) .stat-box.blue .icon {
+  background: rgba(224, 242, 254, 0.45);
+}
+html:not([data-theme="simple"]) .teal .icon-circle {
+  background: rgba(240, 253, 244, 0.45);
+}
+html:not([data-theme="simple"]) .amber .icon-circle {
+  background: rgba(255, 251, 235, 0.45);
+}
+html:not([data-theme="simple"]) .red .icon-circle,
+html:not([data-theme="simple"]) .stat-box.red .icon {
+  background: rgba(254, 242, 242, 0.45);
+}
+html:not([data-theme="simple"]) .stat-box.orange .icon {
+  background: rgba(255, 237, 213, 0.45);
+}
+html:not([data-theme="simple"]) .action-btn .icon,
+html:not([data-theme="simple"]) .role-icon {
+  background: rgba(240, 253, 250, 0.45);
+}
+html:not([data-theme="simple"]) .user-avatar {
+  background: rgba(224, 242, 254, 0.45);
+}
+html:not([data-theme="simple"]) .nav-link:hover {
+  background: rgba(240, 253, 250, 0.4);
+}
+html:not([data-theme="simple"]) .nav-link.active {
+  background: linear-gradient(90deg, rgba(204, 251, 241, 0.45), rgba(240, 253, 250, 0.45));
+}
+html:not([data-theme="simple"]) .toggle-btn:hover {
+  background: rgba(241, 245, 249, 0.4);
+}
+
+/* --- v6.1: legibility lift (found by eye on the v6 screenshots) ---
+   The scene is 0.9 now, so bare text that sits directly ON the scene
+   (not inside a glass card) can wash out where a bright flower or
+   cloud passes behind it — the login editorial headline ("in
+   balance.") and the dashboard welcome subtitle / stat labels. A
+   soft white halo lifts only the glyphs; the scene stays fully
+   visible and no veil comes back. */
+html:not([data-theme="simple"]) .atelier-editorial h1,
+html:not([data-theme="simple"]) .atelier-editorial h1 em,
+html:not([data-theme="simple"]) .atelier-editorial p,
+html:not([data-theme="simple"]) .atelier-editorial .editorial-label,
+html:not([data-theme="simple"]) .atelier-index {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.75), 0 0 14px rgba(255, 255, 255, 0.55);
+}
+html:not([data-theme="simple"]) .welcome-text h1,
+html:not([data-theme="simple"]) .welcome-text p,
+html:not([data-theme="simple"]) .stat-label {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7), 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+
+/* ==========================================================================
+   v7 — PURE glass (2026-11-30 ~22:43, user feedback on the v6 preview)
+   The user sent 3 phone screenshots of the v6 preview (Monsoon, Summer,
+   Automatic/Late Autumn): the login card STILL reads as a solid pale
+   panel — grey in Monsoon, cream in Summer — and the scene is still a
+   faint wash. Why: the scene itself was a pale watercolor, and the
+   card's light tint + blur averaged it into a uniform veil. v7 fixes
+   BOTH sides:
+   (a) six NEW vivid scene images (detailed digital paintings,
+       saturated colours, sharp details) replace the pale watercolors;
+   (b) the glass goes almost fully clear — a real window pane:
+       fill ~0.10–0.18, blur only 2–4px (the scene shows through
+       SHARP), bright 1.5px border + soft shadow still define every
+       card/button.
+   Text stays readable via a stronger white halo (text-shadow) on the
+   glyphs only — NO veil/panel returns behind the text.
+   'simple' mode keeps the original solid Atelier look, untouched.
+   This section sits last, so on equal specificity it wins over v6.
+
+   Deliberately NOT glassed (same as v4/v5/v6):
+   - .submit-btn on purchase/return forms (teal = save, red = return)
+   - product thumbnails (.product-thumb, .table-image,
+     .detail-value.image-val)
+   - validation error fills (.ng-invalid, .field-error, .error-alert)
+   ========================================================================== */
+
+/* --- v7: scenes — full strength, no wash at all --- */
+html:not([data-theme="simple"]) .theme-fx .fx-scene {
+  opacity: 1;
+  filter: saturate(1.25) contrast(1.08);
+}
+html:not([data-theme="simple"]) .theme-fx .fx-wash {
+  display: none;
+}
+
+/* --- v7: login card — pure glass window pane ---
+   Fill 0.18 top → 0.10 bottom, blur 3px: the vivid scene shows
+   through sharp, like looking through a window. Border + shadow
+   still make it unmistakably a card. */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 253, 247, 0.10));
+  -webkit-backdrop-filter: blur(3px) saturate(1.2);
+  backdrop-filter: blur(3px) saturate(1.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+/* --- v7: legibility halo, stronger (scene is 1.0, card is ~0.1) ---
+   Every glyph inside the near-clear card gets a white halo so dark
+   text stays crisp over red krishnachura, dark storm clouds and
+   bright mustard fields alike. No panel behind the text — halo only. */
+html:not([data-theme="simple"]) .login-shell .credential-card h2 {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 18px rgba(255, 255, 255, 0.7);
+}
+html:not([data-theme="simple"]) .login-shell .credential-card h2 span,
+html:not([data-theme="simple"]) .login-shell .credential-card label,
+html:not([data-theme="simple"]) .login-shell .credential-card .form-label,
+html:not([data-theme="simple"]) .login-shell .demo-box {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8), 0 0 16px rgba(255, 255, 255, 0.6);
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap input::placeholder {
+  color: #475569;
+}
+
+/* --- v7: login inputs + demo note — pure glass --- */
+html:not([data-theme="simple"]) .login-shell .input-wrap {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.3);
+}
+html:not([data-theme="simple"]) .login-shell .demo-box {
+  background: rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* --- v7: Sign in + every primary button — pure tinted glass --- */
+html:not([data-theme="simple"]) .btn-primary {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.30), rgba(13, 92, 86, 0.34));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+}
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.30), rgba(13, 92, 86, 0.34));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.15), rgba(13, 92, 86, 0.18));
+  color: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+
+/* --- v7: secondary / icon / back / modern-secondary buttons — pure glass --- */
+html:not([data-theme="simple"]) .btn-secondary {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+html:not([data-theme="simple"]) .btn-secondary:hover {
+  background: rgba(248, 250, 252, 0.28);
+}
+html:not([data-theme="simple"]) .icon-btn {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+html:not([data-theme="simple"]) .icon-btn.info:hover {
+  background: rgba(240, 253, 250, 0.3);
+}
+html:not([data-theme="simple"]) .icon-btn.delete:hover,
+html:not([data-theme="simple"]) .icon-btn.cancel:hover {
+  background: rgba(254, 242, 242, 0.3);
+}
+html:not([data-theme="simple"]) .icon-btn.success:hover,
+html:not([data-theme="simple"]) .icon-btn.save:hover,
+html:not([data-theme="simple"]) .icon-btn.restore:hover {
+  background: rgba(220, 252, 231, 0.3);
+}
+html:not([data-theme="simple"]) .icon-btn.edit:hover {
+  background: rgba(239, 246, 255, 0.3);
+}
+html:not([data-theme="simple"]) .back-btn {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .back-btn:hover {
+  background: rgba(240, 253, 250, 0.28);
+}
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* --- v7: theme pills + language pills — pure glass --- */
+html:not([data-theme="simple"]) .theme-menu {
+  background: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover {
+  background: rgba(240, 253, 250, 0.22);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active {
+  background: rgba(204, 251, 241, 0.25);
+}
+html:not([data-theme="simple"]) .theme-btn {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+html:not([data-theme="simple"]) .lang-switcher {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active {
+  background: rgba(204, 251, 241, 0.25);
+}
+
+/* --- v7: every input + search box — pure glass --- */
+html:not([data-theme="simple"]) .input-group input,
+html:not([data-theme="simple"]) .input-group select,
+html:not([data-theme="simple"]) .input-group textarea {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .input-group input:focus,
+html:not([data-theme="simple"]) .input-group select:focus,
+html:not([data-theme="simple"]) .input-group textarea:focus,
+html:not([data-theme="simple"]) .input-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.3);
+}
+html:not([data-theme="simple"]) .input-wrapper input {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .search-bar {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .search-box {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .search-wrapper,
+html:not([data-theme="simple"]) .search-glass-group {
+  background: rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .search-input-wrapper {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.3);
+}
+html:not([data-theme="simple"]) .filter-select,
+html:not([data-theme="simple"]) .form-select,
+html:not([data-theme="simple"]) .filter-section select,
+html:not([data-theme="simple"]) .branch-selector select,
+html:not([data-theme="simple"]) .filter-controls select {
+  background: rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) select {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* --- v7: dashboard + feature cards, sidebar, header, clock — pure glass --- */
+html:not([data-theme="simple"]) .card,
+html:not([data-theme="simple"]) .stat-card,
+html:not([data-theme="simple"]) .premium-card,
+html:not([data-theme="simple"]) .action-btn {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+html:not([data-theme="simple"]) .sidebar {
+  background: rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .top-header {
+  background: rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .current-time {
+  background: rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+/* --- v7: tables — glass header, near-clear rows --- */
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .return-table th {
+  background: rgba(255, 255, 255, 0.25) !important;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border-bottom-color: rgba(226, 232, 240, 0.6);
+}
+html:not([data-theme="simple"]) .data-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .items-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .pos-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .return-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="simple"]) .data-table tr:hover td,
+html:not([data-theme="simple"]) .items-table tr:hover td,
+html:not([data-theme="simple"]) .pos-table tr:hover td,
+html:not([data-theme="simple"]) .return-table tr:hover td {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* --- v7: search pickers / dropdowns + modals — pure glass --- */
+html:not([data-theme="simple"]) .search-results-dropdown,
+html:not([data-theme="simple"]) .luxury-dropdown,
+html:not([data-theme="simple"]) .search-dropdown {
+  background: rgba(255, 253, 247, 0.3);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+html:not([data-theme="simple"]) .search-result-item:hover,
+html:not([data-theme="simple"]) .search-item:hover,
+html:not([data-theme="simple"]) .search-dropdown .item:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+html:not([data-theme="simple"]) .modal-content {
+  background: rgba(255, 253, 247, 0.3);
+  -webkit-backdrop-filter: blur(4px) saturate(1.15);
+  backdrop-filter: blur(4px) saturate(1.15);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- v7: form cards, section headers, summary strips — pure glass --- */
+html:not([data-theme="simple"]) .form-card-modern {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .modern-upload-wrapper {
+  background: rgba(255, 255, 255, 0.2);
+}
+html:not([data-theme="simple"]) .module-header {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .perm-row:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+html:not([data-theme="simple"]) .due-display-card {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .due-display-card.has-due {
+  background: rgba(255, 241, 242, 0.25);
+}
+html:not([data-theme="simple"]) .stat-box {
+  background: rgba(255, 255, 255, 0.2);
+}
+html:not([data-theme="simple"]) .stat-box.success.active {
+  background: rgba(220, 252, 231, 0.25);
+}
+html:not([data-theme="simple"]) .extra-charge-box {
+  background: rgba(254, 242, 242, 0.25);
+}
+html:not([data-theme="simple"]) .clear-search-btn,
+html:not([data-theme="simple"]) .initial-box {
+  background: rgba(241, 245, 249, 0.3);
+}
+html:not([data-theme="simple"]) .remove-btn {
+  background: rgba(254, 242, 242, 0.3);
+}
+html:not([data-theme="simple"]) .delete-row {
+  background: rgba(254, 226, 226, 0.3);
+}
+html:not([data-theme="simple"]) .loading-overlay {
+  background: rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+html:not([data-theme="simple"]) .swal2-popup {
+  background: rgba(255, 253, 247, 0.5) !important;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* --- v7: chips, badges, icon circles, sidebar nav — pure glass (hue kept) --- */
+html:not([data-theme="simple"]) .stock-badge,
+html:not([data-theme="simple"]) .type-badge,
+html:not([data-theme="simple"]) .badge-role,
+html:not([data-theme="simple"]) .status-badge,
+html:not([data-theme="simple"]) .status-pill,
+html:not([data-theme="simple"]) .date-badge,
+html:not([data-theme="simple"]) .shipment-tag,
+html:not([data-theme="simple"]) .rule-badge,
+html:not([data-theme="simple"]) .badge,
+html:not([data-theme="simple"]) .balance-badge.text-muted {
+  background: rgba(241, 245, 249, 0.3);
+}
+html:not([data-theme="simple"]) .status-badge.paid,
+html:not([data-theme="simple"]) .type-badge.purchase,
+html:not([data-theme="simple"]) .status-pill.paid,
+html:not([data-theme="simple"]) .balance-badge.positive,
+html:not([data-theme="simple"]) .stock-badge:not(.low) {
+  background: rgba(220, 252, 231, 0.3);
+}
+html:not([data-theme="simple"]) .status-badge.due,
+html:not([data-theme="simple"]) .stock-badge.low,
+html:not([data-theme="simple"]) .type-badge.adjustment,
+html:not([data-theme="simple"]) .status-pill.due,
+html:not([data-theme="simple"]) .balance-badge.negative,
+html:not([data-theme="simple"]) .date-badge.expired {
+  background: rgba(254, 226, 226, 0.3);
+}
+html:not([data-theme="simple"]) .status-badge.partial,
+html:not([data-theme="simple"]) .status-pill.partial {
+  background: rgba(254, 249, 195, 0.3);
+}
+html:not([data-theme="simple"]) .type-badge.sales,
+html:not([data-theme="simple"]) .status-badge.in-transit,
+html:not([data-theme="simple"]) .badge-digital {
+  background: rgba(224, 242, 254, 0.3);
+}
+html:not([data-theme="simple"]) .alert-item.warning {
+  background: rgba(255, 251, 235, 0.25);
+}
+html:not([data-theme="simple"]) .alert-item.danger {
+  background: rgba(254, 242, 242, 0.25);
+}
+html:not([data-theme="simple"]) .alert-item.info {
+  background: rgba(240, 253, 244, 0.25);
+}
+html:not([data-theme="simple"]) .blue .icon-circle,
+html:not([data-theme="simple"]) .stat-box.blue .icon {
+  background: rgba(224, 242, 254, 0.3);
+}
+html:not([data-theme="simple"]) .teal .icon-circle {
+  background: rgba(240, 253, 244, 0.3);
+}
+html:not([data-theme="simple"]) .amber .icon-circle {
+  background: rgba(255, 251, 235, 0.3);
+}
+html:not([data-theme="simple"]) .red .icon-circle,
+html:not([data-theme="simple"]) .stat-box.red .icon {
+  background: rgba(254, 242, 242, 0.3);
+}
+html:not([data-theme="simple"]) .stat-box.orange .icon {
+  background: rgba(255, 237, 213, 0.3);
+}
+html:not([data-theme="simple"]) .action-btn .icon,
+html:not([data-theme="simple"]) .role-icon {
+  background: rgba(240, 253, 250, 0.3);
+}
+html:not([data-theme="simple"]) .user-avatar {
+  background: rgba(224, 242, 254, 0.3);
+}
+html:not([data-theme="simple"]) .nav-link:hover {
+  background: rgba(240, 253, 250, 0.25);
+}
+html:not([data-theme="simple"]) .nav-link.active {
+  background: linear-gradient(90deg, rgba(204, 251, 241, 0.3), rgba(240, 253, 250, 0.3));
+}
+html:not([data-theme="simple"]) .toggle-btn:hover {
+  background: rgba(241, 245, 249, 0.25);
+}
+
+/* --- v7: legibility halo, stronger everywhere text sits on the scene ---
+   v6.1 gave the editorial headline + dashboard welcome text a soft
+   white halo; the scene is 1.0 now and the card is ~0.1, so the halo
+   grows to match. Still glyph-only — no panel/veil behind the text. */
+html:not([data-theme="simple"]) .atelier-editorial h1,
+html:not([data-theme="simple"]) .atelier-editorial h1 em,
+html:not([data-theme="simple"]) .atelier-editorial p,
+html:not([data-theme="simple"]) .atelier-editorial .editorial-label,
+html:not([data-theme="simple"]) .atelier-index {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 16px rgba(255, 255, 255, 0.65);
+}
+html:not([data-theme="simple"]) .welcome-text h1,
+html:not([data-theme="simple"]) .welcome-text p,
+html:not([data-theme="simple"]) .stat-label {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8), 0 0 14px rgba(255, 255, 255, 0.6);
+}
+
+/* --- v7.1: halo for the texts the v7 eye-check found bare ---
+   Sidebar nav links (slate grey) and section labels sat on the vivid
+   scene with no halo at all, and neither did the typed text inside the
+   login inputs. Glyph-only halo, no veil — same rule as the v7 halo
+   block above. */
+html:not([data-theme="simple"]) .sidebar .nav-link,
+html:not([data-theme="simple"]) .sidebar .section-label,
+html:not([data-theme="simple"]) .sidebar .nav-section-title {
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 12px rgba(255, 255, 255, 0.6);
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap input {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================================================
+   v7.1 — inspection fixes (2026-11-30 ~23:05, user approved "হ্যাঁ, ঠিক করে দাও")
+   Independent inspection 41ab0437 of the v7 preview found why the card
+   STILL read as a hard frosted slab even at fill 0.10–0.18:
+   (a) the preview opened on Simple (solid) by default — fixed in the
+       PREVIEW only (its default becomes auto/Hemonto); the APP default
+       stays Simple (ThemeService untouched);
+   (b) the bright 1.5px border (0.9 white), the heavy shadow and the
+       strong white text-halo outlined the card like a slab — all three
+       go thin here, in the app AND (same values) in the preview;
+   (c) wash ~0.05 and per-season tint 0.08–0.10 lingered in the preview
+       — both go to 0 here (wash was already display:none in the app;
+       the body tint goes transparent so the season colour comes ONLY
+       from the vivid scene image, now at opacity 1.0).
+   This section sits last, so on equal specificity it wins over v7.
+   'simple' mode is untouched — the original solid Atelier look.
+   ========================================================================== */
+
+/* --- v7.1: thin border (1px, 0.45 white) + halved shadow on card/buttons --- */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px rgba(15, 23, 42, 0.10), 0 1px 4px rgba(15, 23, 42, 0.07);
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .btn-primary,
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 3px 9px rgba(15, 118, 110, 0.12);
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .btn-secondary,
+html:not([data-theme="simple"]) .theme-menu,
+html:not([data-theme="simple"]) .theme-btn,
+html:not([data-theme="simple"]) .lang-switcher,
+html:not([data-theme="simple"]) .search-results-dropdown,
+html:not([data-theme="simple"]) .luxury-dropdown,
+html:not([data-theme="simple"]) .search-dropdown,
+html:not([data-theme="simple"]) .modal-content,
+html:not([data-theme="simple"]) .action-btn {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .theme-btn {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+/* --- v7.1: thinner text halo than v7 — but NOT as thin as first cut ---
+   First cut (9px/0.4) washed out the small texts (tagline 10px #818477,
+   demo note 11px #686e5e) over the vivid scene — the screenshot eye-check
+   caught it. Moderate halo (12px/0.55) + darker small-text colours below:
+   still well under v7's 18px/0.7, and the slab look stays gone because
+   the border (1px/0.45) and shadow (halved) are thin, not the halo. */
+html:not([data-theme="simple"]) .atelier-editorial h1,
+html:not([data-theme="simple"]) .atelier-editorial h1 em,
+html:not([data-theme="simple"]) .atelier-editorial p,
+html:not([data-theme="simple"]) .atelier-editorial .editorial-label,
+html:not([data-theme="simple"]) .atelier-index {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 7px rgba(255, 255, 255, 0.35);
+}
+html:not([data-theme="simple"]) .welcome-text h1,
+html:not([data-theme="simple"]) .welcome-text p,
+html:not([data-theme="simple"]) .stat-label {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .login-shell .credential-card h2 {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 12px rgba(255, 255, 255, 0.55);
+}
+html:not([data-theme="simple"]) .login-shell .credential-card h2 span,
+html:not([data-theme="simple"]) .login-shell .credential-card label,
+html:not([data-theme="simple"]) .login-shell .credential-card .form-label,
+html:not([data-theme="simple"]) .login-shell .demo-box,
+html:not([data-theme="simple"]) .login-shell .credential-card .tagline,
+html:not([data-theme="simple"]) .login-shell .credential-card .card-kicker,
+html:not([data-theme="simple"]) .login-shell .credential-card .forgot-link,
+html:not([data-theme="simple"]) .login-shell .credential-card .secure-note,
+html:not([data-theme="simple"]) .login-shell .credential-card .auth-switch {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 12px rgba(255, 255, 255, 0.55);
+}
+html:not([data-theme="simple"]) .sidebar .nav-link,
+html:not([data-theme="simple"]) .sidebar .section-label,
+html:not([data-theme="simple"]) .sidebar .nav-section-title {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.45);
+}
+
+/* --- v7.1b: small card texts go darker in season mode (legibility) ---
+   The tagline (#818477, 10px) and demo note (#686e5e, 11px) are light
+   olive-grey — unreadable over the vivid scene even with a halo. In
+   season themes only they go dark slate; the halo above still applies. */
+html:not([data-theme="simple"]) .login-shell .credential-card .tagline,
+html:not([data-theme="simple"]) .login-shell .credential-card .demo-box p,
+html:not([data-theme="simple"]) .login-shell .credential-card .secure-note,
+html:not([data-theme="simple"]) .login-shell .credential-card .auth-switch {
+  color: #37413a;
+}
+html:not([data-theme="simple"]) .login-shell .credential-card .card-kicker,
+html:not([data-theme="simple"]) .login-shell .atelier-editorial .editorial-label,
+html:not([data-theme="simple"]) .login-shell .atelier-editorial p,
+html:not([data-theme="simple"]) .login-shell .atelier-index {
+  color: #3f4a3a;
+}
+html:not([data-theme="simple"]) .login-shell .atelier-editorial h1 em {
+  color: #3d5c33;
+}
+
+/* --- v7.1: zero tint — season colour comes ONLY from the scene image --- */
+html[data-theme="grishmo"] body,
+html[data-theme="borsha"] body,
+html[data-theme="shorot"] body,
+html[data-theme="hemonto"] body,
+html[data-theme="sheet"] body,
+html[data-theme="bosonto"] body {
+  background: transparent;
+}
+html[data-theme="grishmo"],
+html[data-theme="borsha"],
+html[data-theme="shorot"],
+html[data-theme="hemonto"],
+html[data-theme="sheet"],
+html[data-theme="bosonto"] {
+  --background: transparent;
+}
+
+/* ==========================================================================
+   v8 — CLEAR glass: original watercolors back, blur GONE (2026-12-01 ~00:36,
+   user feedback on the v7.1 preview, 5 phone screenshots)
+   (1) Backgrounds back EXACTLY as they were: the six original soft
+       watercolor scenes (v2) return to public/assets/seasons/ (same
+       filenames, 1600px q72) — the v7 vivid/photographic scenes are OUT.
+       No new scene images. The v7 vivid sources stay on disk in
+       ~/workspace/ipcs/season-scenes-v7/ (not deleted).
+   (2) The light blurriness on top comes OFF: the scene filter
+       saturate(1.25)/contrast(1.08) (v7, tuned for the vivid images)
+       is removed — filter: none — so the watercolor shows exactly as
+       painted; opacity stays 1.0, wash stays display:none, tint stays
+       transparent (v7.1). Image + animations stay clear.
+   (3) Cards and buttons go EVEN clearer AND the blur is removed: the
+       v7.1 preview still blurred the scene behind every card
+       (backdrop-filter blur(3px)) — the user sees "ব্লার ব্লার ভাব"
+       through the card. v8 sets backdrop-filter: none everywhere in
+       season mode, so the scene shows through SHARP, not smeared:
+       login card fill 0.18→0.10 becomes 0.08→0.05; pills/inputs/
+       search 0.20→0.10–0.12; Sign in teal 0.30/0.34→0.25/0.28;
+       all-page cards 0.20→0.08, sidebar/header 0.25→0.10, table
+       header 0.25→0.12, dropdowns/modals 0.30→0.15, chips 0.30→0.15.
+       Cards/buttons stay recognisable via the v7.1 thin border
+       (1px, 0.45 white) + halved shadow, which v8 does NOT touch.
+       Text stays readable via the v7.1/v7.1b halo + dark small-text
+       colours, which v8 does NOT touch either — if a label ever gets
+       hard to read, strengthen the halo/text, never re-opacify.
+   'simple' mode is untouched — the original solid Atelier look.
+   This section sits last, so on equal specificity it wins over v7/v7.1.
+   ========================================================================== */
+
+/* --- v8: scene — original watercolor, exactly as painted, no filter --- */
+html:not([data-theme="simple"]) .theme-fx .fx-scene {
+  opacity: 1;
+  filter: none;
+}
+html:not([data-theme="simple"]) .theme-fx .fx-wash {
+  display: none;
+}
+
+/* --- v8: login card — fill 0.08→0.05, NO backdrop blur --- */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 253, 247, 0.05));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v8: login inputs + demo note — fill ~0.10–0.12, NO backdrop blur --- */
+html:not([data-theme="simple"]) .login-shell .input-wrap {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.15);
+}
+html:not([data-theme="simple"]) .login-shell .demo-box {
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v8: Sign in + every primary button — teal glass ~0.25, NO blur --- */
+html:not([data-theme="simple"]) .btn-primary,
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.25), rgba(13, 92, 86, 0.28));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.10), rgba(13, 92, 86, 0.12));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v8: secondary / icon / back / modern-secondary buttons — 0.10, NO blur --- */
+html:not([data-theme="simple"]) .btn-secondary {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .btn-secondary:hover {
+  background: rgba(248, 250, 252, 0.14);
+}
+html:not([data-theme="simple"]) .icon-btn {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+html:not([data-theme="simple"]) .icon-btn.info:hover {
+  background: rgba(240, 253, 250, 0.15);
+}
+html:not([data-theme="simple"]) .icon-btn.delete:hover,
+html:not([data-theme="simple"]) .icon-btn.cancel:hover {
+  background: rgba(254, 242, 242, 0.15);
+}
+html:not([data-theme="simple"]) .icon-btn.success:hover,
+html:not([data-theme="simple"]) .icon-btn.save:hover,
+html:not([data-theme="simple"]) .icon-btn.restore:hover {
+  background: rgba(220, 252, 231, 0.15);
+}
+html:not([data-theme="simple"]) .icon-btn.edit:hover {
+  background: rgba(239, 246, 255, 0.15);
+}
+html:not([data-theme="simple"]) .back-btn {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .back-btn:hover {
+  background: rgba(240, 253, 250, 0.14);
+}
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v8: theme pills + language pills — 0.10–0.15, NO blur --- */
+html:not([data-theme="simple"]) .theme-menu {
+  background: rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover {
+  background: rgba(240, 253, 250, 0.12);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active {
+  background: rgba(204, 251, 241, 0.12);
+}
+html:not([data-theme="simple"]) .theme-btn {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .lang-switcher {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active {
+  background: rgba(204, 251, 241, 0.12);
+}
+
+/* --- v8: every input + search box — 0.10–0.11, NO blur --- */
+html:not([data-theme="simple"]) .input-group input,
+html:not([data-theme="simple"]) .input-group select,
+html:not([data-theme="simple"]) .input-group textarea {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .input-group input:focus,
+html:not([data-theme="simple"]) .input-group select:focus,
+html:not([data-theme="simple"]) .input-group textarea:focus,
+html:not([data-theme="simple"]) .input-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.15);
+}
+html:not([data-theme="simple"]) .input-wrapper input {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-bar {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-box {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-wrapper,
+html:not([data-theme="simple"]) .search-glass-group {
+  background: rgba(255, 255, 255, 0.11);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-input-wrapper {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.15);
+}
+html:not([data-theme="simple"]) .filter-select,
+html:not([data-theme="simple"]) .form-select,
+html:not([data-theme="simple"]) .filter-section select,
+html:not([data-theme="simple"]) .branch-selector select,
+html:not([data-theme="simple"]) .filter-controls select {
+  background: rgba(255, 255, 255, 0.11);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) select {
+  background-color: rgba(255, 255, 255, 0.11);
+}
+
+/* --- v8: dashboard + feature cards, sidebar, header, clock — 0.08–0.10, NO blur --- */
+html:not([data-theme="simple"]) .card,
+html:not([data-theme="simple"]) .stat-card,
+html:not([data-theme="simple"]) .premium-card,
+html:not([data-theme="simple"]) .action-btn {
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .sidebar {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .top-header {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .current-time {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v8: tables — header 0.12, even rows 0.05, hover 0.12, NO blur --- */
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .return-table th {
+  background: rgba(255, 255, 255, 0.12) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .data-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .items-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .pos-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .return-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.05);
+}
+html:not([data-theme="simple"]) .data-table tr:hover td,
+html:not([data-theme="simple"]) .items-table tr:hover td,
+html:not([data-theme="simple"]) .pos-table tr:hover td,
+html:not([data-theme="simple"]) .return-table tr:hover td {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* --- v8: search pickers / dropdowns + modals — 0.15, NO blur --- */
+html:not([data-theme="simple"]) .search-results-dropdown,
+html:not([data-theme="simple"]) .luxury-dropdown,
+html:not([data-theme="simple"]) .search-dropdown {
+  background: rgba(255, 253, 247, 0.15);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-result-item:hover,
+html:not([data-theme="simple"]) .search-item:hover,
+html:not([data-theme="simple"]) .search-dropdown .item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+html:not([data-theme="simple"]) .modal-content {
+  background: rgba(255, 253, 247, 0.15);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .modal-backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v8: form cards, section headers, summary strips — 0.10–0.15, NO blur --- */
+html:not([data-theme="simple"]) .form-card-modern {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .modern-upload-wrapper {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="simple"]) .module-header {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .perm-row:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="simple"]) .due-display-card {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .due-display-card.has-due {
+  background: rgba(255, 241, 242, 0.12);
+}
+html:not([data-theme="simple"]) .stat-box {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="simple"]) .stat-box.success.active {
+  background: rgba(220, 252, 231, 0.12);
+}
+html:not([data-theme="simple"]) .extra-charge-box {
+  background: rgba(254, 242, 242, 0.12);
+}
+html:not([data-theme="simple"]) .clear-search-btn,
+html:not([data-theme="simple"]) .initial-box {
+  background: rgba(241, 245, 249, 0.15);
+}
+html:not([data-theme="simple"]) .remove-btn {
+  background: rgba(254, 242, 242, 0.15);
+}
+html:not([data-theme="simple"]) .delete-row {
+  background: rgba(254, 226, 226, 0.15);
+}
+html:not([data-theme="simple"]) .loading-overlay {
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .swal2-popup {
+  background: rgba(255, 253, 247, 0.30) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v8: chips, badges, icon circles, sidebar nav — 0.12–0.15 (hue kept) --- */
+html:not([data-theme="simple"]) .stock-badge,
+html:not([data-theme="simple"]) .type-badge,
+html:not([data-theme="simple"]) .badge-role,
+html:not([data-theme="simple"]) .status-badge,
+html:not([data-theme="simple"]) .status-pill,
+html:not([data-theme="simple"]) .date-badge,
+html:not([data-theme="simple"]) .shipment-tag,
+html:not([data-theme="simple"]) .rule-badge,
+html:not([data-theme="simple"]) .badge,
+html:not([data-theme="simple"]) .balance-badge.text-muted {
+  background: rgba(241, 245, 249, 0.15);
+}
+html:not([data-theme="simple"]) .status-badge.paid,
+html:not([data-theme="simple"]) .type-badge.purchase,
+html:not([data-theme="simple"]) .status-pill.paid,
+html:not([data-theme="simple"]) .balance-badge.positive,
+html:not([data-theme="simple"]) .stock-badge:not(.low) {
+  background: rgba(220, 252, 231, 0.15);
+}
+html:not([data-theme="simple"]) .status-badge.due,
+html:not([data-theme="simple"]) .stock-badge.low,
+html:not([data-theme="simple"]) .type-badge.adjustment,
+html:not([data-theme="simple"]) .status-pill.due,
+html:not([data-theme="simple"]) .balance-badge.negative,
+html:not([data-theme="simple"]) .date-badge.expired {
+  background: rgba(254, 226, 226, 0.15);
+}
+html:not([data-theme="simple"]) .status-badge.partial,
+html:not([data-theme="simple"]) .status-pill.partial {
+  background: rgba(254, 249, 195, 0.15);
+}
+html:not([data-theme="simple"]) .type-badge.sales,
+html:not([data-theme="simple"]) .status-badge.in-transit,
+html:not([data-theme="simple"]) .badge-digital {
+  background: rgba(224, 242, 254, 0.15);
+}
+html:not([data-theme="simple"]) .alert-item.warning {
+  background: rgba(255, 251, 235, 0.12);
+}
+html:not([data-theme="simple"]) .alert-item.danger {
+  background: rgba(254, 242, 242, 0.12);
+}
+html:not([data-theme="simple"]) .alert-item.info {
+  background: rgba(240, 253, 244, 0.12);
+}
+html:not([data-theme="simple"]) .blue .icon-circle,
+html:not([data-theme="simple"]) .stat-box.blue .icon {
+  background: rgba(224, 242, 254, 0.15);
+}
+html:not([data-theme="simple"]) .teal .icon-circle {
+  background: rgba(240, 253, 244, 0.15);
+}
+html:not([data-theme="simple"]) .amber .icon-circle {
+  background: rgba(255, 251, 235, 0.15);
+}
+html:not([data-theme="simple"]) .red .icon-circle,
+html:not([data-theme="simple"]) .stat-box.red .icon {
+  background: rgba(254, 242, 242, 0.15);
+}
+html:not([data-theme="simple"]) .stat-box.orange .icon {
+  background: rgba(255, 237, 213, 0.15);
+}
+html:not([data-theme="simple"]) .action-btn .icon,
+html:not([data-theme="simple"]) .role-icon {
+  background: rgba(240, 253, 250, 0.15);
+}
+html:not([data-theme="simple"]) .user-avatar {
+  background: rgba(224, 242, 254, 0.15);
+}
+html:not([data-theme="simple"]) .nav-link:hover {
+  background: rgba(240, 253, 250, 0.12);
+}
+html:not([data-theme="simple"]) .nav-link.active {
+  background: linear-gradient(90deg, rgba(204, 251, 241, 0.15), rgba(240, 253, 250, 0.15));
+}
+html:not([data-theme="simple"]) .toggle-btn:hover {
+  background: rgba(241, 245, 249, 0.12);
+}
+
+/* --- v8: table text halo — rows are near-clear now (even 0.05, header
+   0.12), so the small grey table text needs the same glyph-only halo
+   as the other bare texts (v7.1 pattern). The eye-check caught
+   "Test-Cetirizine-10" / "Test-Omeprazole-20" and the dashboard
+   Recent Sales header (INVOICE/CUSTOMER/…) going faint over bright
+   kashful. No fill change — the scene stays sharp through the rows. */
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .data-table td,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .items-table td,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .pos-table td,
+html:not([data-theme="simple"]) .return-table th,
+html:not([data-theme="simple"]) .return-table td {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 10px rgba(255, 255, 255, 0.45);
+}
+
+/* --- v8: table header text goes dark in season mode (v7.1b pattern) ---
+   The header is var(--text-muted) grey small-caps — faint over bright
+   kashful even with the halo above (white halo cannot help on a bright
+   background). Dark slate keeps it crisp on both bright and dark parts
+   of the scene. Cell text is already dark, so it needs no colour change. */
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .return-table th {
+  color: #1e293b;
 }

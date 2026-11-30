@@ -6,6 +6,8 @@ import { AuthService } from '../../../core/services/auth';
 import { LogoComponent } from '../../../shared/components/logo/logo';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitcherComponent } from '../../../shared/components/language-switcher/language-switcher';
+import { ThemeSwitcherComponent } from '../../../shared/components/theme-switcher/theme-switcher';
+import { TelegramShareComponent } from '../../../shared/components/telegram-share/telegram-share';
 
 /**
  * DashboardLayoutComponent
@@ -14,7 +16,7 @@ import { LanguageSwitcherComponent } from '../../../shared/components/language-s
 @Component({
   selector: 'app-dashboard-layout',
   standalone: true,
-  imports: [CommonModule, RouterModule, LogoComponent, TranslatePipe, LanguageSwitcherComponent],
+  imports: [CommonModule, RouterModule, LogoComponent, TranslatePipe, LanguageSwitcherComponent, ThemeSwitcherComponent, TelegramShareComponent],
   templateUrl: './dashboard-layout.html'
 })
 export class DashboardLayoutComponent implements OnInit {

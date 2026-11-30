@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { ApiService } from '../../../core/services/api';
+import { ProductThumbComponent } from '../../../shared/components/product-thumb/product-thumb';
 
 /**
  * PurchaseFormComponent
@@ -13,7 +14,7 @@ import { ApiService } from '../../../core/services/api';
 @Component({
   selector: 'app-purchase-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterModule, TranslatePipe, ProductThumbComponent],
   templateUrl: './purchase-form.html'
 })
 export class PurchaseFormComponent implements OnInit {
