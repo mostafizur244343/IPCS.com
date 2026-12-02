@@ -108,6 +108,22 @@ import { TranslatePipe } from '@ngx-translate/core';
       .portal-btn:hover { background: white; border-color: var(--primary); color: var(--primary); }
       .portal-btn.primary { background: var(--primary); color: white; margin-top: 10px; text-align: center; }
       .portal-btn.primary:hover { background: var(--primary-dark); }
+
+      /* v14: season mode — water-clear glass, zero fill. The solid fills
+         above are the SIMPLE-mode Atelier look and stay untouched; in
+         season mode the global v14 rules in styles.css already zero these,
+         and these season-scoped rules (background-color only, never the
+         background shorthand, so the global glint/sheen layers survive)
+         zero them from inside this file too. */
+      html:not([data-theme="simple"]) .card-icon.blue,
+      html:not([data-theme="simple"]) .card-icon.teal,
+      html:not([data-theme="simple"]) .card-icon.amber,
+      html:not([data-theme="simple"]) .card-icon.primary { background-color: transparent; }
+      html:not([data-theme="simple"]) .portal-card.highlight { background-color: transparent; }
+      html:not([data-theme="simple"]) .portal-btn { background-color: transparent; }
+      html:not([data-theme="simple"]) .portal-btn:hover { background-color: transparent; }
+      html:not([data-theme="simple"]) .portal-btn.primary { background-color: transparent; }
+      html:not([data-theme="simple"]) .portal-btn.primary:hover { background-color: transparent; }
     </style>
   `
 })

@@ -5,9 +5,43 @@
   <title>PharmaCare — Inventory Management System</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
+  <!-- v14: per-season SVG sharpen filters (feConvolveMatrix, 3x3 kernel
+       centre 1+4k, 4 neighbours -k, corners 0; sum = 1, so brightness and
+       colour are untouched). colour-interpolation-filters="sRGB" keeps the
+       convolution in sRGB (default linearRGB would shift colours);
+       preserveAlpha keeps the alpha channel out of the convolution.
+       Referenced from styles.css as filter: url(#ipcs-sharpen-<theme>).
+       The svg is 0x0 + absolute (never display:none — that would break
+       the url() reference in some browsers). -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="ipcs-sharpen-hemonto" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" preserveAlpha="true" kernelMatrix="0 -0.45 0 -0.45 2.8 -0.45 0 -0.45 0"/>
+      </filter>
+      <filter id="ipcs-sharpen-borsha" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" preserveAlpha="true" kernelMatrix="0 -1 0 -1 5 -1 0 -1 0"/>
+      </filter>
+      <filter id="ipcs-sharpen-grishmo" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" preserveAlpha="true" kernelMatrix="0 -0.35 0 -0.35 2.4 -0.35 0 -0.35 0"/>
+      </filter>
+      <filter id="ipcs-sharpen-sheet" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" preserveAlpha="true" kernelMatrix="0 -0.35 0 -0.35 2.4 -0.35 0 -0.35 0"/>
+      </filter>
+      <filter id="ipcs-sharpen-shorot" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" preserveAlpha="true" kernelMatrix="0 -0.15 0 -0.15 1.6 -0.15 0 -0.15 0"/>
+      </filter>
+      <filter id="ipcs-sharpen-bosonto" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" preserveAlpha="true" kernelMatrix="0 -0.1 0 -0.1 1.4 -0.1 0 -0.1 0"/>
+      </filter>
+      <filter id="ipcs-sharpen-july" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3 3" preserveAlpha="true" kernelMatrix="0 -0.15 0 -0.15 1.6 -0.15 0 -0.15 0"/>
+      </filter>
+    </defs>
+  </svg>
   <app-root></app-root>
 </body>
 </html>

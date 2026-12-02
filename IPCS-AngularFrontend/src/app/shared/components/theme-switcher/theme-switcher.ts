@@ -74,6 +74,7 @@ import { ThemeService, ThemeMode, SEASONS } from '../../../core/services/theme';
     .theme-dot[data-season="hemonto"] { background: #ca8a04; }
     .theme-dot[data-season="sheet"] { background: #64748b; }
     .theme-dot[data-season="bosonto"] { background: #db2777; }
+    .theme-dot[data-season="july"] { background: #b91c1c; }
     .theme-menu {
       position: absolute;
       top: calc(100% + 6px);

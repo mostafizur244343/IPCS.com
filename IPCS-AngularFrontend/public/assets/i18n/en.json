@@ -991,7 +991,8 @@
     "shorot": "Autumn",
     "hemonto": "Late Autumn",
     "sheet": "Winter",
-    "bosonto": "Spring"
+    "bosonto": "Spring",
+    "july": "July"
   },
   "transfers": {
     "details": {

@@ -758,7 +758,7 @@ p { color: var(--text-muted); }
   max-width: 415px;
   padding: 37px 38px 27px;
   border: 1px solid #e7e1d2;
-  border-radius: 4px;
+  border-radius: 24px;
   background: #fffdf7;
   color: #293b2e;
   box-shadow: 10px 12px 0 rgba(53, 69, 47, 0.035), 0 20px 45px rgba(51, 56, 42, 0.1);
@@ -1002,7 +1002,7 @@ p { color: var(--text-muted); }
   .login-shell .atelier-side { display: none; }
   .login-shell .atelier-main { width: 100%; flex: 0 0 auto; display: block; }
   .login-shell .atelier-mobile-brand { display: flex; justify-content: center; margin-bottom: 14px; }
-  .login-shell .credential-card { max-width: 420px; padding: 22px 21px 16px; border-radius: 4px; }
+  .login-shell .credential-card { max-width: 420px; padding: 22px 21px 16px; border-radius: 24px; }
   .login-shell .credential-card h2 { margin-top: 11px; font-size: 34px; }
   .login-shell .mobile-heading-break { display: initial; }
   .login-shell .tagline { font-size: 10px; }
@@ -1096,6 +1096,10 @@ html[data-theme="bosonto"] {
   --primary: #be185d; --primary-dark: #9d174d; --primary-light: #f472b6;
   --accent: #db2777; --background: #f7d9e5;
 }
+html[data-theme="july"] {
+  --primary: #047857; --primary-dark: #065f46; --primary-light: #34d399;
+  --accent: #166534; --background: #dcead9;
+}
 
 /* --- Page shells turn transparent in season themes (smooth cross-fade) ---
    The scene layer sits BEHIND all content (z-index -1), so the shells
@@ -1109,6 +1113,7 @@ html[data-theme="shorot"] body { background: #d8efec; }
 html[data-theme="hemonto"] body { background: #f8e6ba; }
 html[data-theme="sheet"] body { background: #dbe3ea; }
 html[data-theme="bosonto"] body { background: #f7d9e5; }
+html[data-theme="july"] body { background: #dcead9; }
 html:not([data-theme="simple"]) .app-layout,
 html:not([data-theme="simple"]) .login-shell { background: transparent; }
 
@@ -1125,6 +1130,8 @@ html[data-theme="sheet"] .login-shell .glow-one { background: radial-gradient(ci
 html[data-theme="sheet"] .login-shell .glow-two { background: radial-gradient(circle, rgba(2, 132, 199, 0.22), transparent 70%); }
 html[data-theme="bosonto"] .login-shell .glow-one { background: radial-gradient(circle, rgba(244, 114, 182, 0.30), transparent 70%); }
 html[data-theme="bosonto"] .login-shell .glow-two { background: radial-gradient(circle, rgba(190, 24, 93, 0.22), transparent 70%); }
+html[data-theme="july"] .login-shell .glow-one { background: radial-gradient(circle, rgba(52, 211, 153, 0.30), transparent 70%); }
+html[data-theme="july"] .login-shell .glow-two { background: radial-gradient(circle, rgba(4, 120, 87, 0.22), transparent 70%); }
 
 /* --- Ambient effects layer (ThemeEffectsComponent) ---
    Particles are small, translucent and slow; the layer is fixed,
@@ -1265,6 +1272,7 @@ html[data-theme="shorot"] .theme-fx .fx-scene { background-image: url('/assets/s
 html[data-theme="hemonto"] .theme-fx .fx-scene { background-image: url('/assets/seasons/hemonto.webp'); }
 html[data-theme="sheet"] .theme-fx .fx-scene { background-image: url('/assets/seasons/sheet.webp'); }
 html[data-theme="bosonto"] .theme-fx .fx-scene { background-image: url('/assets/seasons/bosonto.webp'); }
+html[data-theme="july"] .theme-fx .fx-scene { background-image: url('/assets/seasons/july.webp'); }
 
 .theme-fx .fx-wash {
   position: absolute;
@@ -1380,24 +1388,6 @@ html:not([data-theme="simple"]) .btn-primary::after {
 @keyframes fx-sheen {
   0% { transform: translateX(-180%) skewX(-18deg); }
   55%, 100% { transform: translateX(340%) skewX(-18deg); }
-}
-
-/* বর্ষা: a sunbeam that breaks through the clouds now and then */
-.theme-fx .fx-sunbreak {
-  position: absolute;
-  top: -18vw;
-  right: -8vw;
-  width: 52vw;
-  height: 52vw;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(253, 224, 71, 0.5), rgba(245, 158, 11, 0.22) 45%, transparent 70%);
-  opacity: 0;
-  animation: fx-sunbreak 16s ease-in-out infinite;
-}
-@keyframes fx-sunbreak {
-  0%, 55% { opacity: 0; }
-  68%, 80% { opacity: 0.85; }
-  95%, 100% { opacity: 0; }
 }
 
 /* হেমন্ত: kash-flower tufts swaying along the bottom edge */
@@ -2051,10 +2041,6 @@ html:not([data-theme="simple"]) .login-shell .credential-card {
   border: 1.5px solid rgba(255, 255, 255, 0.85);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 32px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.1);
 }
-/* headline stays crisp over the sharper scene */
-html:not([data-theme="simple"]) .login-shell .credential-card h2 {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
-}
 
 /* --- v6: login inputs + demo note --- */
 html:not([data-theme="simple"]) .login-shell .input-wrap {
@@ -2436,25 +2422,7 @@ html:not([data-theme="simple"]) .toggle-btn:hover {
   background: rgba(241, 245, 249, 0.4);
 }
 
-/* --- v6.1: legibility lift (found by eye on the v6 screenshots) ---
-   The scene is 0.9 now, so bare text that sits directly ON the scene
-   (not inside a glass card) can wash out where a bright flower or
-   cloud passes behind it — the login editorial headline ("in
-   balance.") and the dashboard welcome subtitle / stat labels. A
-   soft white halo lifts only the glyphs; the scene stays fully
-   visible and no veil comes back. */
-html:not([data-theme="simple"]) .atelier-editorial h1,
-html:not([data-theme="simple"]) .atelier-editorial h1 em,
-html:not([data-theme="simple"]) .atelier-editorial p,
-html:not([data-theme="simple"]) .atelier-editorial .editorial-label,
-html:not([data-theme="simple"]) .atelier-index {
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.75), 0 0 14px rgba(255, 255, 255, 0.55);
-}
-html:not([data-theme="simple"]) .welcome-text h1,
-html:not([data-theme="simple"]) .welcome-text p,
-html:not([data-theme="simple"]) .stat-label {
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7), 0 0 12px rgba(255, 255, 255, 0.5);
-}
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
 
 
 /* ==========================================================================
@@ -2503,19 +2471,7 @@ html:not([data-theme="simple"]) .login-shell .credential-card {
   border: 1.5px solid rgba(255, 255, 255, 0.9);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.12);
 }
-/* --- v7: legibility halo, stronger (scene is 1.0, card is ~0.1) ---
-   Every glyph inside the near-clear card gets a white halo so dark
-   text stays crisp over red krishnachura, dark storm clouds and
-   bright mustard fields alike. No panel behind the text — halo only. */
-html:not([data-theme="simple"]) .login-shell .credential-card h2 {
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 18px rgba(255, 255, 255, 0.7);
-}
-html:not([data-theme="simple"]) .login-shell .credential-card h2 span,
-html:not([data-theme="simple"]) .login-shell .credential-card label,
-html:not([data-theme="simple"]) .login-shell .credential-card .form-label,
-html:not([data-theme="simple"]) .login-shell .demo-box {
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8), 0 0 16px rgba(255, 255, 255, 0.6);
-}
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
 html:not([data-theme="simple"]) .login-shell .input-wrap input::placeholder {
   color: #475569;
 }
@@ -2898,36 +2854,9 @@ html:not([data-theme="simple"]) .toggle-btn:hover {
   background: rgba(241, 245, 249, 0.25);
 }
 
-/* --- v7: legibility halo, stronger everywhere text sits on the scene ---
-   v6.1 gave the editorial headline + dashboard welcome text a soft
-   white halo; the scene is 1.0 now and the card is ~0.1, so the halo
-   grows to match. Still glyph-only — no panel/veil behind the text. */
-html:not([data-theme="simple"]) .atelier-editorial h1,
-html:not([data-theme="simple"]) .atelier-editorial h1 em,
-html:not([data-theme="simple"]) .atelier-editorial p,
-html:not([data-theme="simple"]) .atelier-editorial .editorial-label,
-html:not([data-theme="simple"]) .atelier-index {
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 16px rgba(255, 255, 255, 0.65);
-}
-html:not([data-theme="simple"]) .welcome-text h1,
-html:not([data-theme="simple"]) .welcome-text p,
-html:not([data-theme="simple"]) .stat-label {
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8), 0 0 14px rgba(255, 255, 255, 0.6);
-}
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
 
-/* --- v7.1: halo for the texts the v7 eye-check found bare ---
-   Sidebar nav links (slate grey) and section labels sat on the vivid
-   scene with no halo at all, and neither did the typed text inside the
-   login inputs. Glyph-only halo, no veil — same rule as the v7 halo
-   block above. */
-html:not([data-theme="simple"]) .sidebar .nav-link,
-html:not([data-theme="simple"]) .sidebar .section-label,
-html:not([data-theme="simple"]) .sidebar .nav-section-title {
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85), 0 0 12px rgba(255, 255, 255, 0.6);
-}
-html:not([data-theme="simple"]) .login-shell .input-wrap input {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-}
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
 
 /* ==========================================================================
    v7.1 — inspection fixes (2026-11-30 ~23:05, user approved "হ্যাঁ, ঠিক করে দাও")
@@ -2978,48 +2907,12 @@ html:not([data-theme="simple"]) .theme-btn {
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
 }
 
-/* --- v7.1: thinner text halo than v7 — but NOT as thin as first cut ---
-   First cut (9px/0.4) washed out the small texts (tagline 10px #818477,
-   demo note 11px #686e5e) over the vivid scene — the screenshot eye-check
-   caught it. Moderate halo (12px/0.55) + darker small-text colours below:
-   still well under v7's 18px/0.7, and the slab look stays gone because
-   the border (1px/0.45) and shadow (halved) are thin, not the halo. */
-html:not([data-theme="simple"]) .atelier-editorial h1,
-html:not([data-theme="simple"]) .atelier-editorial h1 em,
-html:not([data-theme="simple"]) .atelier-editorial p,
-html:not([data-theme="simple"]) .atelier-editorial .editorial-label,
-html:not([data-theme="simple"]) .atelier-index {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 7px rgba(255, 255, 255, 0.35);
-}
-html:not([data-theme="simple"]) .welcome-text h1,
-html:not([data-theme="simple"]) .welcome-text p,
-html:not([data-theme="simple"]) .stat-label {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.45);
-}
-html:not([data-theme="simple"]) .login-shell .credential-card h2 {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 12px rgba(255, 255, 255, 0.55);
-}
-html:not([data-theme="simple"]) .login-shell .credential-card h2 span,
-html:not([data-theme="simple"]) .login-shell .credential-card label,
-html:not([data-theme="simple"]) .login-shell .credential-card .form-label,
-html:not([data-theme="simple"]) .login-shell .demo-box,
-html:not([data-theme="simple"]) .login-shell .credential-card .tagline,
-html:not([data-theme="simple"]) .login-shell .credential-card .card-kicker,
-html:not([data-theme="simple"]) .login-shell .credential-card .forgot-link,
-html:not([data-theme="simple"]) .login-shell .credential-card .secure-note,
-html:not([data-theme="simple"]) .login-shell .credential-card .auth-switch {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 12px rgba(255, 255, 255, 0.55);
-}
-html:not([data-theme="simple"]) .sidebar .nav-link,
-html:not([data-theme="simple"]) .sidebar .section-label,
-html:not([data-theme="simple"]) .sidebar .nav-section-title {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.45);
-}
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
 
 /* --- v7.1b: small card texts go darker in season mode (legibility) ---
    The tagline (#818477, 10px) and demo note (#686e5e, 11px) are light
    olive-grey — unreadable over the vivid scene even with a halo. In
-   season themes only they go dark slate; the halo above still applies. */
+   season themes only they go dark slate; v11 removed the white halo; the dark text is the legibility fix now. */
 html:not([data-theme="simple"]) .login-shell .credential-card .tagline,
 html:not([data-theme="simple"]) .login-shell .credential-card .demo-box p,
 html:not([data-theme="simple"]) .login-shell .credential-card .secure-note,
@@ -3462,26 +3355,11 @@ html:not([data-theme="simple"]) .toggle-btn:hover {
   background: rgba(241, 245, 249, 0.12);
 }
 
-/* --- v8: table text halo — rows are near-clear now (even 0.05, header
-   0.12), so the small grey table text needs the same glyph-only halo
-   as the other bare texts (v7.1 pattern). The eye-check caught
-   "Test-Cetirizine-10" / "Test-Omeprazole-20" and the dashboard
-   Recent Sales header (INVOICE/CUSTOMER/…) going faint over bright
-   kashful. No fill change — the scene stays sharp through the rows. */
-html:not([data-theme="simple"]) .data-table th,
-html:not([data-theme="simple"]) .data-table td,
-html:not([data-theme="simple"]) .items-table th,
-html:not([data-theme="simple"]) .items-table td,
-html:not([data-theme="simple"]) .pos-table th,
-html:not([data-theme="simple"]) .pos-table td,
-html:not([data-theme="simple"]) .return-table th,
-html:not([data-theme="simple"]) .return-table td {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 10px rgba(255, 255, 255, 0.45);
-}
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
 
 /* --- v8: table header text goes dark in season mode (v7.1b pattern) ---
    The header is var(--text-muted) grey small-caps — faint over bright
-   kashful even with the halo above (white halo cannot help on a bright
+   kashful even with a white halo (white halo cannot help on a bright
    background). Dark slate keeps it crisp on both bright and dark parts
    of the scene. Cell text is already dark, so it needs no colour change. */
 html:not([data-theme="simple"]) .data-table th,
@@ -3490,3 +3368,1841 @@ html:not([data-theme="simple"]) .pos-table th,
 html:not([data-theme="simple"]) .return-table th {
   color: #1e293b;
 }
+
+/* ==========================================================================
+   v9 — DARKER text + CLEARER glass (2026-12-01 ~02:49, user feedback on
+   the LIVE site, 8 phone screenshots)
+   The live screenshots show it plainly: with the scene images still 404
+   (the 12 webp files are being uploaded via the browser, separately),
+   the inner pages are white and the v8 glass (0.08) reads as solid
+   white — "একটাও বলার মতো হয়নি". But even with the scene loaded, the
+   mid-grey text (#64748b) over a bright watercolor is faint. So v9 does
+   BOTH directions at once: text goes DARKER everywhere, fills go LOWER
+   everywhere. Legibility comes from dark text + halo, never from
+   re-opacifying a card.
+   (1) Text: --text-muted #64748b → #334155 in season mode — one
+       override darkens every muted label at once (sidebar nav, section
+       labels, stat labels, subtitles, user-role, toggle, card descs).
+       Placeholders #64748b → #475569 (login already was). Tagline/demo
+       note/secure-note/auth-switch #37413a → #1e293b; kicker/editorial
+       #3f4a3a → #2e3a2e; editorial em #3d5c33 → #33512b. Table halo
+       strengthened. Hardcoded #64748b spots in component styles
+       (.page-header p, .empty-state, .sub-sku, small, .ref-text,
+       .items-table th) are overridden with a higher-specificity prefix
+       (component styles beat plain global rules on equal specificity).
+   (2) Fills (blur stays none everywhere): login card 0.08→0.05 becomes
+       0.04→0.03; inputs 0.10→0.06 (focus 0.15→0.10); demo-box 0.12→0.08;
+       Sign in teal 0.25/0.28→0.20/0.22 (disabled 0.10/0.12→0.08/0.10);
+       pills 0.10→0.06, theme menu 0.15→0.10, active pill 0.12→0.08;
+       cards 0.08→0.04; sidebar/header/clock 0.10→0.06; table header
+       0.12→0.08, even rows 0.05→0.03, hover 0.12→0.08; dropdown/modal
+       0.15→0.10; form cards 0.10→0.06; chips/badges 0.15→0.10;
+       secondary/icon/back buttons 0.10→0.06 (hover 0.14–0.15→0.10);
+       selects 0.11→0.07; SweetAlert 0.30→0.20. Border (1px/0.45) +
+       halved shadow untouched — the card/button is still recognisable.
+   (3) Admin-portal buttons (inline <style> in admin-portal.ts): the
+       "Go to Dashboard" button is solid var(--primary) and the other
+       portal buttons solid #f1f5f9 — both go glass here (primary:
+       color-mix 22% of the season primary, teal fallback 0.20, DARK
+       text so it reads on any scene part; hover states overridden too,
+       or the solid colour snaps back on hover). Portal cards (no bg of
+       their own) get 0.04 fill; the highlight gradient goes 0.06/0.04;
+       the pastel icon chips go 0.12 alpha of the same hue.
+   (4) Force-light: color-scheme: light on :root/html + a meta tag in
+       index.html — the Telegram/Android webview must not force-dark
+       the page (the user's Mini App screenshot showed the whole login
+       page dark; our theme has no dark mode, Chrome screenshots are
+       all light).
+   (5) Scenery UNCHANGED: original v2 watercolor, filter none, wash 0,
+       tint 0 — not more blurry, not more vivid, exactly in the middle
+       as the user asked.
+   'simple' mode is untouched. This section sits last, so on equal
+   specificity it wins over v8.
+   ========================================================================== */
+
+/* --- v9: force-light — never let a webview force-dark the page --- */
+:root { color-scheme: light; }
+html { color-scheme: light; }
+
+/* --- v9: muted text goes darker in season mode (one override) --- */
+html:not([data-theme="simple"]) { --text-muted: #334155; }
+
+/* --- v9: placeholders darker (login already was #475569) --- */
+html:not([data-theme="simple"]) input::placeholder,
+html:not([data-theme="simple"]) textarea::placeholder {
+  color: #475569;
+}
+
+/* --- v9: login small texts darker still --- */
+html:not([data-theme="simple"]) .login-shell .credential-card .tagline,
+html:not([data-theme="simple"]) .login-shell .credential-card .demo-box p,
+html:not([data-theme="simple"]) .login-shell .credential-card .secure-note,
+html:not([data-theme="simple"]) .login-shell .credential-card .auth-switch {
+  color: #1e293b;
+}
+html:not([data-theme="simple"]) .login-shell .credential-card .card-kicker,
+html:not([data-theme="simple"]) .login-shell .atelier-editorial .editorial-label,
+html:not([data-theme="simple"]) .login-shell .atelier-editorial p,
+html:not([data-theme="simple"]) .login-shell .atelier-index {
+  color: #2e3a2e;
+}
+html:not([data-theme="simple"]) .login-shell .atelier-editorial h1 em {
+  color: #33512b;
+}
+
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
+
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
+
+/* --- v9: hardcoded #64748b spots in component styles (higher-specificity prefix) --- */
+html[data-theme]:not([data-theme="simple"]) .page-header p,
+html[data-theme]:not([data-theme="simple"]) .empty-state,
+html[data-theme]:not([data-theme="simple"]) .sub-sku,
+html[data-theme]:not([data-theme="simple"]) .product-name-text small,
+html[data-theme]:not([data-theme="simple"]) .ref-text {
+  color: #334155;
+}
+html[data-theme]:not([data-theme="simple"]) .items-table th {
+  color: #1e293b;
+}
+
+/* --- v9: login card — fill 0.04→0.03, NO backdrop blur --- */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 253, 247, 0.03));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v9: login inputs + demo note — fill ~0.06–0.08, NO backdrop blur --- */
+html:not([data-theme="simple"]) .login-shell .input-wrap {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .login-shell .input-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="simple"]) .login-shell .demo-box {
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v9: Sign in + every primary button — teal glass ~0.20, NO blur ---
+   White text on a lighter teal needs a soft dark shadow to stay readable
+   on any part of the scene. */
+html:not([data-theme="simple"]) .btn-primary,
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.20), rgba(13, 92, 86, 0.22));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.08), rgba(13, 92, 86, 0.10));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v9: secondary / icon / back / modern-secondary buttons — 0.06, NO blur --- */
+html:not([data-theme="simple"]) .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .btn-secondary:hover {
+  background: rgba(248, 250, 252, 0.10);
+}
+html:not([data-theme="simple"]) .icon-btn {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="simple"]) .icon-btn.info:hover {
+  background: rgba(240, 253, 250, 0.10);
+}
+html:not([data-theme="simple"]) .icon-btn.delete:hover,
+html:not([data-theme="simple"]) .icon-btn.cancel:hover {
+  background: rgba(254, 242, 242, 0.10);
+}
+html:not([data-theme="simple"]) .icon-btn.success:hover,
+html:not([data-theme="simple"]) .icon-btn.save:hover,
+html:not([data-theme="simple"]) .icon-btn.restore:hover {
+  background: rgba(220, 252, 231, 0.10);
+}
+html:not([data-theme="simple"]) .icon-btn.edit:hover {
+  background: rgba(239, 246, 255, 0.10);
+}
+html:not([data-theme="simple"]) .back-btn {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .back-btn:hover {
+  background: rgba(240, 253, 250, 0.10);
+}
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v9: theme pills + language pills — 0.06–0.10, NO blur ---
+   The selected pill's text is dark here (the v8 preview inspection
+   found white text unreadable on the light teal fill — same fix, app). */
+html:not([data-theme="simple"]) .theme-menu {
+  background: rgba(255, 255, 255, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover {
+  background: rgba(240, 253, 250, 0.08);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active {
+  background: rgba(204, 251, 241, 0.08);
+  color: #1e293b;
+}
+html:not([data-theme="simple"]) .theme-btn {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .lang-switcher {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active {
+  background: rgba(204, 251, 241, 0.08);
+  color: #1e293b;
+}
+
+/* --- v9: every input + search box — 0.06–0.07, NO blur --- */
+html:not([data-theme="simple"]) .input-group input,
+html:not([data-theme="simple"]) .input-group select,
+html:not([data-theme="simple"]) .input-group textarea {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .input-group input:focus,
+html:not([data-theme="simple"]) .input-group select:focus,
+html:not([data-theme="simple"]) .input-group textarea:focus,
+html:not([data-theme="simple"]) .input-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="simple"]) .input-wrapper input {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-bar {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-box {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-wrapper,
+html:not([data-theme="simple"]) .search-glass-group {
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-input-wrapper {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-bar:focus-within {
+  background: rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="simple"]) .filter-select,
+html:not([data-theme="simple"]) .form-select,
+html:not([data-theme="simple"]) .filter-section select,
+html:not([data-theme="simple"]) .branch-selector select,
+html:not([data-theme="simple"]) .filter-controls select {
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) select {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* --- v9: dashboard + feature cards, sidebar, header, clock — 0.04–0.06, NO blur --- */
+html:not([data-theme="simple"]) .card,
+html:not([data-theme="simple"]) .stat-card,
+html:not([data-theme="simple"]) .premium-card,
+html:not([data-theme="simple"]) .action-btn {
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .sidebar {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .top-header {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .current-time {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v9: tables — header 0.08, even rows 0.03, hover 0.08, NO blur --- */
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .return-table th {
+  background: rgba(255, 255, 255, 0.08) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .data-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .items-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .pos-table tbody tr:nth-child(even) td,
+html:not([data-theme="simple"]) .return-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.03);
+}
+html:not([data-theme="simple"]) .data-table tr:hover td,
+html:not([data-theme="simple"]) .items-table tr:hover td,
+html:not([data-theme="simple"]) .pos-table tr:hover td,
+html:not([data-theme="simple"]) .return-table tr:hover td {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- v9: search pickers / dropdowns + modals — 0.10, NO blur --- */
+html:not([data-theme="simple"]) .search-results-dropdown,
+html:not([data-theme="simple"]) .luxury-dropdown,
+html:not([data-theme="simple"]) .search-dropdown {
+  background: rgba(255, 253, 247, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .search-result-item:hover,
+html:not([data-theme="simple"]) .search-item:hover,
+html:not([data-theme="simple"]) .search-dropdown .item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+html:not([data-theme="simple"]) .modal-content {
+  background: rgba(255, 253, 247, 0.10);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .modal-backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v9: form cards, section headers, summary strips — 0.06–0.10, NO blur --- */
+html:not([data-theme="simple"]) .form-card-modern {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .modern-upload-wrapper {
+  background: rgba(255, 255, 255, 0.06);
+}
+html:not([data-theme="simple"]) .module-header {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .perm-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+html:not([data-theme="simple"]) .due-display-card {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .due-display-card.has-due {
+  background: rgba(255, 241, 242, 0.08);
+}
+html:not([data-theme="simple"]) .stat-box {
+  background: rgba(255, 255, 255, 0.06);
+}
+html:not([data-theme="simple"]) .stat-box.success.active {
+  background: rgba(220, 252, 231, 0.08);
+}
+html:not([data-theme="simple"]) .extra-charge-box {
+  background: rgba(254, 242, 242, 0.08);
+}
+html:not([data-theme="simple"]) .clear-search-btn,
+html:not([data-theme="simple"]) .initial-box {
+  background: rgba(241, 245, 249, 0.10);
+}
+html:not([data-theme="simple"]) .remove-btn {
+  background: rgba(254, 242, 242, 0.10);
+}
+html:not([data-theme="simple"]) .delete-row {
+  background: rgba(254, 226, 226, 0.10);
+}
+html:not([data-theme="simple"]) .loading-overlay {
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .swal2-popup {
+  background: rgba(255, 253, 247, 0.20) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v9: chips, badges, icon circles, sidebar nav — 0.08–0.10 (hue kept) ---
+   Higher-specificity prefix so these beat the hardcoded colours in
+   component <style> blocks (e.g. stock-ledger .type-badge). */
+html[data-theme]:not([data-theme="simple"]) .stock-badge,
+html[data-theme]:not([data-theme="simple"]) .type-badge,
+html[data-theme]:not([data-theme="simple"]) .badge-role,
+html[data-theme]:not([data-theme="simple"]) .status-badge,
+html[data-theme]:not([data-theme="simple"]) .status-pill,
+html[data-theme]:not([data-theme="simple"]) .date-badge,
+html[data-theme]:not([data-theme="simple"]) .shipment-tag,
+html[data-theme]:not([data-theme="simple"]) .rule-badge,
+html[data-theme]:not([data-theme="simple"]) .badge,
+html[data-theme]:not([data-theme="simple"]) .balance-badge.text-muted {
+  background: rgba(241, 245, 249, 0.10);
+  color: #334155;
+}
+html[data-theme]:not([data-theme="simple"]) .status-badge.paid,
+html[data-theme]:not([data-theme="simple"]) .type-badge.purchase,
+html[data-theme]:not([data-theme="simple"]) .status-pill.paid,
+html[data-theme]:not([data-theme="simple"]) .balance-badge.positive,
+html[data-theme]:not([data-theme="simple"]) .stock-badge:not(.low) {
+  background: rgba(220, 252, 231, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .status-badge.due,
+html[data-theme]:not([data-theme="simple"]) .stock-badge.low,
+html[data-theme]:not([data-theme="simple"]) .type-badge.adjustment,
+html[data-theme]:not([data-theme="simple"]) .status-pill.due,
+html[data-theme]:not([data-theme="simple"]) .balance-badge.negative,
+html[data-theme]:not([data-theme="simple"]) .date-badge.expired {
+  background: rgba(254, 226, 226, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .status-badge.partial,
+html[data-theme]:not([data-theme="simple"]) .status-pill.partial {
+  background: rgba(254, 249, 195, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .type-badge.sales,
+html[data-theme]:not([data-theme="simple"]) .status-badge.in-transit,
+html[data-theme]:not([data-theme="simple"]) .badge-digital {
+  background: rgba(224, 242, 254, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .alert-item.warning {
+  background: rgba(255, 251, 235, 0.08);
+}
+html[data-theme]:not([data-theme="simple"]) .alert-item.danger {
+  background: rgba(254, 242, 242, 0.08);
+}
+html[data-theme]:not([data-theme="simple"]) .alert-item.info {
+  background: rgba(240, 253, 244, 0.08);
+}
+html[data-theme]:not([data-theme="simple"]) .blue .icon-circle,
+html[data-theme]:not([data-theme="simple"]) .stat-box.blue .icon {
+  background: rgba(224, 242, 254, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .teal .icon-circle {
+  background: rgba(240, 253, 244, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .amber .icon-circle {
+  background: rgba(255, 251, 235, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .red .icon-circle,
+html[data-theme]:not([data-theme="simple"]) .stat-box.red .icon {
+  background: rgba(254, 242, 242, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .stat-box.orange .icon {
+  background: rgba(255, 237, 213, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .action-btn .icon,
+html[data-theme]:not([data-theme="simple"]) .role-icon {
+  background: rgba(240, 253, 250, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .user-avatar {
+  background: rgba(224, 242, 254, 0.10);
+}
+html[data-theme]:not([data-theme="simple"]) .nav-link:hover {
+  background: rgba(240, 253, 250, 0.08);
+}
+html[data-theme]:not([data-theme="simple"]) .nav-link.active {
+  background: linear-gradient(90deg, rgba(204, 251, 241, 0.10), rgba(240, 253, 250, 0.10));
+}
+html[data-theme]:not([data-theme="simple"]) .toggle-btn:hover {
+  background: rgba(241, 245, 249, 0.08);
+}
+
+/* --- v9: admin-portal buttons + cards (inline <style> in admin-portal.ts) ---
+   The "Go to Dashboard" button is solid var(--primary) and the other
+   portal buttons solid #f1f5f9 — both go glass. The primary keeps the
+   season colour via color-mix (teal fallback for old browsers) but with
+   DARK text, so it reads on any part of the scene. Hover states are
+   overridden too, or the solid colour snaps back on hover. */
+html:not([data-theme="simple"]) .portal-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .portal-card.highlight {
+  background: linear-gradient(135deg, rgba(240, 253, 250, 0.06), rgba(255, 255, 255, 0.04));
+  border-color: rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .portal-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .portal-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+html:not([data-theme="simple"]) .portal-btn.primary {
+  background: rgba(15, 118, 110, 0.20);
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  color: #1e293b;
+  border-color: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not([data-theme="simple"]) .portal-btn.primary:hover {
+  background: rgba(15, 118, 110, 0.26);
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  color: #1e293b;
+}
+html:not([data-theme="simple"]) .card-icon.blue {
+  background: rgba(224, 242, 254, 0.12);
+}
+html:not([data-theme="simple"]) .card-icon.teal {
+  background: rgba(240, 253, 244, 0.12);
+}
+html:not([data-theme="simple"]) .card-icon.amber {
+  background: rgba(255, 251, 235, 0.12);
+}
+html:not([data-theme="simple"]) .card-icon.primary {
+  background: rgba(240, 253, 250, 0.12);
+}
+
+/* --- v9 eye-check fixes (2x crop of the Spring admin-portal sidebar) ---
+   The Spring scene is the busiest (dark-red krishnachura over green):
+   #334155 nav labels over it still wash out, because a white halo
+   cannot cut through dark busy texture - a halo only helps on LIGHT
+   backgrounds. So the sidebar nav goes darker still (#1e293b, active
+   keeps its --primary accent). v11 removed the crisp halo that was
+   also added here (and on section labels, logo wordmark, placeholders)
+   - near-black text in the v11-text block at end of file is the
+   legibility fix now. No fill change anywhere. */
+html[data-theme]:not([data-theme="simple"]) .sidebar .nav-link:not(.active) {
+  color: #1e293b;
+}
+
+/* ==========================================================================
+   v10 — DARKER text + THICK glass (2026-12-01 ~12:15, user feedback
+   2026-12-01 ~11:53, 2 screenshots: Spring admin panel + Hemonto POS)
+   The sidebar nav is still unreadable and small texts still faint — and
+   cards/buttons/sidebar must look like THICK glass at the SAME
+   transparency. So v10 does two things, and NEITHER touches a v9 fill:
+   (1) Text goes darker still + the crisp halo is extended to every small
+       text. Dark text (never more fill) is the fix on bright busy
+       scenes — a white halo alone cannot cut through dark-red
+       krishnachura or bright kashful.
+   (2) Glass gets a THICKER EDGE at the same fill: border 1px/0.45 goes
+       1.5px/0.65 (login card 2px), an inset top highlight + inset bottom
+       shade is added, the drop shadow gets deeper, and a faint top sheen
+       (white 0.10 -> transparent) layers over the fill. Every v9 fill
+       alpha (card 0.04, input 0.06, Sign in 0.20, pills 0.06, ...) is
+       reproduced exactly where a background is restated; everywhere else
+       the sheen is a background-image layer over the untouched v9 fill.
+   backdrop-filter stays none everywhere. 'simple' mode is untouched.
+   This section sits last, so on equal specificity it wins over v9.
+   ========================================================================== */
+
+/* --- v10: sidebar nav + section labels + wordmark go darkest (#0f172a) ---
+   The Spring sidebar is the hardest spot (pink wordmark + nav labels
+   over dark-red krishnachura). Active nav keeps its --primary accent. */
+html[data-theme]:not([data-theme="simple"]) .sidebar .nav-link:not(.active),
+html[data-theme]:not([data-theme="simple"]) .sidebar .section-label,
+html[data-theme]:not([data-theme="simple"]) .sidebar .nav-section-title,
+html[data-theme]:not([data-theme="simple"]) .logo-text {
+  color: #0f172a;
+}
+
+/* --- v10: small texts go #1e293b (from v9 #334155 / --text-muted) --- */
+html[data-theme]:not([data-theme="simple"]) .stat-label,
+html[data-theme]:not([data-theme="simple"]) .page-header p,
+html[data-theme]:not([data-theme="simple"]) .empty-state,
+html[data-theme]:not([data-theme="simple"]) .sub-sku,
+html[data-theme]:not([data-theme="simple"]) .product-name-text small,
+html[data-theme]:not([data-theme="simple"]) .ref-text,
+html[data-theme]:not([data-theme="simple"]) .portal-card .card-content p,
+html[data-theme]:not([data-theme="simple"]) .portal-header p,
+html[data-theme]:not([data-theme="simple"]) .welcome-text p {
+  color: #1e293b;
+}
+html[data-theme]:not([data-theme="simple"]) .data-table th,
+html[data-theme]:not([data-theme="simple"]) .data-table td,
+html[data-theme]:not([data-theme="simple"]) .items-table th,
+html[data-theme]:not([data-theme="simple"]) .items-table td,
+html[data-theme]:not([data-theme="simple"]) .pos-table th,
+html[data-theme]:not([data-theme="simple"]) .pos-table td,
+html[data-theme]:not([data-theme="simple"]) .return-table th,
+html[data-theme]:not([data-theme="simple"]) .return-table td {
+  color: #1e293b;
+}
+
+/* v11 (2026-12-01): white text-shadow halo REMOVED here - user wants darker text, no white shadow. Legibility now comes from near-black text in the v11-text block at the end of this file. */
+
+/* --- v10: placeholders darker where the scene is busiest ---
+   General placeholders stay v9 #475569; login + search inputs go #334155. */
+html[data-theme]:not([data-theme="simple"]) .login-shell input::placeholder,
+html[data-theme]:not([data-theme="simple"]) .login-shell textarea::placeholder,
+html[data-theme]:not([data-theme="simple"]) .search-bar input::placeholder,
+html[data-theme]:not([data-theme="simple"]) .search-box input::placeholder,
+html[data-theme]:not([data-theme="simple"]) .input-group input::placeholder,
+html[data-theme]:not([data-theme="simple"]) .input-wrapper input::placeholder {
+  color: #334155;
+}
+
+/* --- v10: THICK glass — login card (2px edge; fill 0.04/0.03 untouched) --- */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.10);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 253, 247, 0.03));
+}
+
+/* --- v10: THICK glass — every page card (fill 0.04 untouched) --- */
+html:not([data-theme="simple"]) .card,
+html:not([data-theme="simple"]) .stat-card,
+html:not([data-theme="simple"]) .premium-card,
+html:not([data-theme="simple"]) .action-btn {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 10px 28px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v10: THICK glass — sidebar, header, clock (fill 0.06 untouched) --- */
+html:not([data-theme="simple"]) .sidebar,
+html:not([data-theme="simple"]) .top-header,
+html:not([data-theme="simple"]) .current-time {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 10px 28px rgba(15, 23, 42, 0.16);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v10: THICK glass — primary buttons (teal fill 0.20/0.22 untouched) --- */
+html:not([data-theme="simple"]) .btn-primary,
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(15, 23, 42, 0.10), 0 8px 20px rgba(15, 118, 110, 0.20);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, rgba(15, 118, 110, 0.20), rgba(13, 92, 86, 0.22));
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(15, 23, 42, 0.10), 0 6px 16px rgba(15, 23, 42, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, rgba(15, 118, 110, 0.08), rgba(13, 92, 86, 0.10));
+}
+
+/* --- v10: THICK glass — secondary / icon / back / modern-secondary (fill 0.06) --- */
+html:not([data-theme="simple"]) .btn-secondary,
+html:not([data-theme="simple"]) .icon-btn,
+html:not([data-theme="simple"]) .back-btn,
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 6px 16px rgba(15, 23, 42, 0.12);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v10: THICK glass — theme pills + language pills + menu (fills untouched) --- */
+html:not([data-theme="simple"]) .theme-menu,
+html:not([data-theme="simple"]) .theme-btn,
+html:not([data-theme="simple"]) .lang-switcher {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 6px 16px rgba(15, 23, 42, 0.12);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover,
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active,
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* --- v10: THICK glass — inputs + search boxes + selects (fills 0.06–0.07) --- */
+html:not([data-theme="simple"]) .login-shell .input-wrap,
+html:not([data-theme="simple"]) .input-group input,
+html:not([data-theme="simple"]) .input-group select,
+html:not([data-theme="simple"]) .input-group textarea,
+html:not([data-theme="simple"]) .input-wrapper input,
+html:not([data-theme="simple"]) .search-bar,
+html:not([data-theme="simple"]) .search-box,
+html:not([data-theme="simple"]) .search-wrapper,
+html:not([data-theme="simple"]) .search-glass-group,
+html:not([data-theme="simple"]) .search-input-wrapper,
+html:not([data-theme="simple"]) .filter-select,
+html:not([data-theme="simple"]) .form-select,
+html:not([data-theme="simple"]) .filter-section select,
+html:not([data-theme="simple"]) .branch-selector select,
+html:not([data-theme="simple"]) .filter-controls select,
+html:not([data-theme="simple"]) select {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.10);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v10: THICK glass — dropdowns + modal (fill 0.10 untouched) --- */
+html:not([data-theme="simple"]) .search-results-dropdown,
+html:not([data-theme="simple"]) .luxury-dropdown,
+html:not([data-theme="simple"]) .search-dropdown,
+html:not([data-theme="simple"]) .modal-content {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 16px 40px rgba(15, 23, 42, 0.20), 0 2px 8px rgba(15, 23, 42, 0.10);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v10: THICK glass — tables: header edge + container edge --- */
+html:not([data-theme="simple"]) .data-table,
+html:not([data-theme="simple"]) .items-table,
+html:not([data-theme="simple"]) .pos-table,
+html:not([data-theme="simple"]) .return-table {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 28px rgba(15, 23, 42, 0.16);
+}
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .return-table th {
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 60%) !important;
+}
+
+/* --- v10: THICK glass — form cards, section headers, summary strips --- */
+html:not([data-theme="simple"]) .form-card-modern,
+html:not([data-theme="simple"]) .modern-upload-wrapper,
+html:not([data-theme="simple"]) .module-header,
+html:not([data-theme="simple"]) .due-display-card,
+html:not([data-theme="simple"]) .stat-box {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 10px 28px rgba(15, 23, 42, 0.16);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v10: THICK glass — admin-portal cards + buttons (fills untouched) --- */
+html:not([data-theme="simple"]) .portal-card {
+  border-width: 1.5px;
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 10px 28px rgba(15, 23, 42, 0.16);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+html:not([data-theme="simple"]) .portal-card.highlight {
+  border-width: 1.5px;
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 10px 28px rgba(15, 23, 42, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%), linear-gradient(135deg, rgba(240, 253, 250, 0.06), rgba(255, 255, 255, 0.04));
+}
+html:not([data-theme="simple"]) .portal-btn,
+html:not([data-theme="simple"]) .portal-btn.primary {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.08), 0 6px 16px rgba(15, 23, 42, 0.12);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* ==========================================================================
+   v11-text - DARKER text, NO white halo (2026-12-01, user feedback)
+   The user asked for darker text and the white text-shadow halo removed
+   everywhere in season mode. All white text-shadow declarations from
+   v6 / v6.1 / v7 / v7.1 / v8 / v9 / v10 were deleted above (22 rules);
+   the ONE black shadow stays - .btn-primary / .submit-button, white
+   text on teal glass (line ~3644). Legibility now comes only from
+   near-black text + slightly heavier weights - no fill, border,
+   box-shadow, background or animation change, and the July palette
+   block (lines 1099-1275) is untouched. Season-generic selector
+   (html[data-theme]:not([data-theme="simple"])) so it applies to
+   every season, July included. 'simple' mode is untouched.
+   This block sits last, so on equal specificity it wins over v9/v10.
+   ========================================================================== */
+
+/* --- v11-text: every season text near-black #0f172a, no halo ---
+   Headings, labels, sidebar nav, tables, small texts, login texts,
+   portal texts. Active nav keeps its --primary accent (not recoloured). */
+html[data-theme]:not([data-theme="simple"]) .atelier-editorial h1,
+html[data-theme]:not([data-theme="simple"]) .atelier-editorial h1 em,
+html[data-theme]:not([data-theme="simple"]) .atelier-editorial p,
+html[data-theme]:not([data-theme="simple"]) .atelier-editorial .editorial-label,
+html[data-theme]:not([data-theme="simple"]) .atelier-index,
+html[data-theme]:not([data-theme="simple"]) .login-shell .atelier-editorial h1,
+html[data-theme]:not([data-theme="simple"]) .login-shell .atelier-editorial h1 em,
+html[data-theme]:not([data-theme="simple"]) .login-shell .atelier-editorial p,
+html[data-theme]:not([data-theme="simple"]) .login-shell .atelier-editorial .editorial-label,
+html[data-theme]:not([data-theme="simple"]) .login-shell .atelier-index,
+html[data-theme]:not([data-theme="simple"]) .welcome-text h1,
+html[data-theme]:not([data-theme="simple"]) .welcome-text p,
+html[data-theme]:not([data-theme="simple"]) .stat-label,
+html[data-theme]:not([data-theme="simple"]) .sidebar .nav-link:not(.active),
+html[data-theme]:not([data-theme="simple"]) .sidebar .section-label,
+html[data-theme]:not([data-theme="simple"]) .sidebar .nav-section-title,
+html[data-theme]:not([data-theme="simple"]) .logo-text,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card h2,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card h2 span,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card label,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .form-label,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .demo-box,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .demo-box p,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .tagline,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .card-kicker,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .forgot-link,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .secure-note,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .auth-switch,
+html[data-theme]:not([data-theme="simple"]) .login-shell .input-wrap input,
+html[data-theme]:not([data-theme="simple"]) .data-table th,
+html[data-theme]:not([data-theme="simple"]) .data-table td,
+html[data-theme]:not([data-theme="simple"]) .items-table th,
+html[data-theme]:not([data-theme="simple"]) .items-table td,
+html[data-theme]:not([data-theme="simple"]) .pos-table th,
+html[data-theme]:not([data-theme="simple"]) .pos-table td,
+html[data-theme]:not([data-theme="simple"]) .return-table th,
+html[data-theme]:not([data-theme="simple"]) .return-table td,
+html[data-theme]:not([data-theme="simple"]) .page-header p,
+html[data-theme]:not([data-theme="simple"]) .empty-state,
+html[data-theme]:not([data-theme="simple"]) .sub-sku,
+html[data-theme]:not([data-theme="simple"]) .product-name-text small,
+html[data-theme]:not([data-theme="simple"]) .ref-text,
+html[data-theme]:not([data-theme="simple"]) .portal-card .card-content p,
+html[data-theme]:not([data-theme="simple"]) .portal-header p,
+html[data-theme]:not([data-theme="simple"]) .portal-btn.primary {
+  color: #0f172a;
+  text-shadow: none;
+}
+
+/* --- v11-text: heavier weights where the halo used to do the work ---
+   Nav labels 500 -> 600, small texts 400 -> 500. No font-size or
+   layout change. */
+html[data-theme]:not([data-theme="simple"]) .sidebar .nav-link:not(.active),
+html[data-theme]:not([data-theme="simple"]) .sidebar .section-label,
+html[data-theme]:not([data-theme="simple"]) .sidebar .nav-section-title {
+  font-weight: 600;
+}
+html[data-theme]:not([data-theme="simple"]) .stat-label,
+html[data-theme]:not([data-theme="simple"]) .page-header p,
+html[data-theme]:not([data-theme="simple"]) .empty-state,
+html[data-theme]:not([data-theme="simple"]) .sub-sku,
+html[data-theme]:not([data-theme="simple"]) .product-name-text small,
+html[data-theme]:not([data-theme="simple"]) .ref-text,
+html[data-theme]:not([data-theme="simple"]) .portal-card .card-content p,
+html[data-theme]:not([data-theme="simple"]) .portal-header p,
+html[data-theme]:not([data-theme="simple"]) .welcome-text p,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .tagline,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .demo-box p,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .secure-note,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .auth-switch,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .card-kicker,
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card .forgot-link {
+  font-weight: 500;
+}
+
+/* --- v11-text: placeholders darker #1e293b (from v9 #475569 / v10 #334155) ---
+   Same selectors as the v9/v10 placeholder rules, so on equal
+   specificity this last block wins. */
+html[data-theme]:not([data-theme="simple"]) input::placeholder,
+html[data-theme]:not([data-theme="simple"]) textarea::placeholder {
+  color: #1e293b;
+  font-weight: 500;
+  text-shadow: none;
+}
+html[data-theme]:not([data-theme="simple"]) .login-shell input::placeholder,
+html[data-theme]:not([data-theme="simple"]) .login-shell textarea::placeholder,
+html[data-theme]:not([data-theme="simple"]) .search-bar input::placeholder,
+html[data-theme]:not([data-theme="simple"]) .search-box input::placeholder,
+html[data-theme]:not([data-theme="simple"]) .input-group input::placeholder,
+html[data-theme]:not([data-theme="simple"]) .input-wrapper input::placeholder {
+  color: #1e293b;
+  font-weight: 500;
+  text-shadow: none;
+}
+/* --- v11: picture-like thick glass --- */
+/* v11 — ছবির মতো মোটা কাঁচ (2026-12-01, ব্যবহারকারীর 2টি রেফারেন্স ছবি:
+   Magnific চ্যাপ্টা স্বচ্ছ প্লেট + Pinterest Transparent Glass Frames)।
+   v10-এর উপর বসে; শুধু কিনারা / শিন / ঝলক / ছায়া বদলায় — ফিল একটুও বাড়ে না:
+   - কোনো fill-এর ঘোষণা নেই; শুধু background-image লেয়ার। যেখানে v10
+     background শর্টহ্যান্ডে fill লিখেছিল (লগইন কার্ড, প্রাইমারি বাটন,
+     portal highlight) সেখানে fill লেয়ারটি হুবহু একই alpha-তে আবার লেখা
+     হয়েছে — নতুন কোনো alpha নেই।
+   - কোণার ঝলক background radial লেয়ার দিয়ে করা হয়েছে, pseudo element
+     দিয়ে নয়: এতে কনটেন্ট ঢাকা পড়ে না, আর প্রাইমারি বাটনের চলমান শিন
+     ও ইনপুট গ্রুপের এরর মেসেজের সঙ্গে সংঘাত হয় না।
+   - বর্ডার সব কাঁচে 2px (alpha 0.65 — v10-এর মতোই); inset হাইলাইট উপরে
+     উজ্জ্বল সাদা, পাশে/নিচে নরম; ড্রপ শ্যাডো v10-এর চেয়ে গভীর।
+   - hover নিয়মে background-image আবার সেট করা হয়েছে, যাতে পুরনো
+     background শর্টহ্যান্ড শিন মুছে না দেয়। লেখার রং ছোঁয়া হয়নি,
+     অ্যাপ হালকাই থাকে। এই ব্লক styles.css-এর সবচেয়ে শেষে বসে। */
+
+/* --- v11: THICK glass — login card (fill 0.04/0.03 হুবহু v10-এর মতো) --- */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 2px 0 0 rgba(255, 255, 255, 0.4), inset -2px 0 0 rgba(255, 255, 255, 0.35), inset 0 -2px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 0 rgba(15, 23, 42, 0.08), 0 22px 54px rgba(15, 23, 42, 0.26), 0 6px 16px rgba(15, 23, 42, 0.14);
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 253, 247, 0.03));
+}
+
+/* --- v11: THICK glass — every page card (fill v9-এর, ছোঁয়া হয়নি) --- */
+html:not([data-theme="simple"]) .card,
+html:not([data-theme="simple"]) .stat-card,
+html:not([data-theme="simple"]) .premium-card,
+html:not([data-theme="simple"]) .action-btn {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(15, 23, 42, 0.08), 0 18px 44px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.12);
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: THICK glass — sidebar, header, clock (fill 0.06 ছোঁয়া হয়নি) --- */
+html:not([data-theme="simple"]) .sidebar,
+html:not([data-theme="simple"]) .top-header,
+html:not([data-theme="simple"]) .current-time {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(15, 23, 42, 0.08), 0 18px 44px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.12);
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: THICK glass — primary buttons (teal fill 0.20/0.22 হুবহু v10-এর মতো) --- */
+html:not([data-theme="simple"]) .btn-primary,
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 1px 0 0 rgba(255, 255, 255, 0.3), inset -1px 0 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.3), 0 12px 28px rgba(15, 118, 110, 0.26), 0 3px 8px rgba(15, 23, 42, 0.12);
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, rgba(15, 118, 110, 0.20), rgba(13, 92, 86, 0.22));
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 1px 0 0 rgba(255, 255, 255, 0.3), inset -1px 0 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px rgba(15, 23, 42, 0.16);
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, rgba(15, 118, 110, 0.08), rgba(13, 92, 86, 0.10));
+}
+
+/* --- v11: THICK glass — secondary / icon / back / modern-secondary (fill 0.06 ছোঁয়া হয়নি) --- */
+html:not([data-theme="simple"]) .btn-secondary,
+html:not([data-theme="simple"]) .icon-btn,
+html:not([data-theme="simple"]) .back-btn,
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 1px 0 0 rgba(255, 255, 255, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.10);
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: THICK glass — theme pills + language pills + menu (fills ছোঁয়া হয়নি) --- */
+html:not([data-theme="simple"]) .theme-menu,
+html:not([data-theme="simple"]) .theme-btn,
+html:not([data-theme="simple"]) .lang-switcher {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 1px 0 0 rgba(255, 255, 255, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.10);
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover,
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active,
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 1px 0 0 rgba(255, 255, 255, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: THICK glass — inputs + search boxes + selects (fills 0.06–0.07 ছোঁয়া হয়নি) --- */
+html:not([data-theme="simple"]) .login-shell .input-wrap,
+html:not([data-theme="simple"]) .input-group input,
+html:not([data-theme="simple"]) .input-group select,
+html:not([data-theme="simple"]) .input-group textarea,
+html:not([data-theme="simple"]) .input-wrapper input,
+html:not([data-theme="simple"]) .search-bar,
+html:not([data-theme="simple"]) .search-box,
+html:not([data-theme="simple"]) .search-wrapper,
+html:not([data-theme="simple"]) .search-glass-group,
+html:not([data-theme="simple"]) .search-input-wrapper,
+html:not([data-theme="simple"]) .filter-select,
+html:not([data-theme="simple"]) .form-select,
+html:not([data-theme="simple"]) .filter-section select,
+html:not([data-theme="simple"]) .branch-selector select,
+html:not([data-theme="simple"]) .filter-controls select,
+html:not([data-theme="simple"]) select {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 1px 0 0 rgba(255, 255, 255, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.08);
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: THICK glass — dropdowns + modal (fill 0.10 ছোঁয়া হয়নি) --- */
+html:not([data-theme="simple"]) .search-results-dropdown,
+html:not([data-theme="simple"]) .luxury-dropdown,
+html:not([data-theme="simple"]) .search-dropdown,
+html:not([data-theme="simple"]) .modal-content {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(15, 23, 42, 0.08), 0 26px 64px rgba(15, 23, 42, 0.28), 0 8px 20px rgba(15, 23, 42, 0.14);
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: THICK glass — tables: header edge + container edge --- */
+html:not([data-theme="simple"]) .data-table,
+html:not([data-theme="simple"]) .items-table,
+html:not([data-theme="simple"]) .pos-table,
+html:not([data-theme="simple"]) .return-table {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.35), 0 18px 44px rgba(15, 23, 42, 0.24);
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+html:not([data-theme="simple"]) .data-table th,
+html:not([data-theme="simple"]) .items-table th,
+html:not([data-theme="simple"]) .pos-table th,
+html:not([data-theme="simple"]) .return-table th {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 60%) !important;
+}
+
+/* --- v11: THICK glass — form cards, section headers, summary strips --- */
+html:not([data-theme="simple"]) .form-card-modern,
+html:not([data-theme="simple"]) .modern-upload-wrapper,
+html:not([data-theme="simple"]) .module-header,
+html:not([data-theme="simple"]) .due-display-card,
+html:not([data-theme="simple"]) .stat-box {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(15, 23, 42, 0.08), 0 18px 44px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.12);
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: THICK glass — admin-portal cards + buttons (fills ছোঁয়া হয়নি) --- */
+html:not([data-theme="simple"]) .portal-card {
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(15, 23, 42, 0.08), 0 18px 44px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.12);
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+html:not([data-theme="simple"]) .portal-card.highlight {
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(15, 23, 42, 0.08), 0 18px 44px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.12);
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%), linear-gradient(135deg, rgba(240, 253, 250, 0.06), rgba(255, 255, 255, 0.04));
+}
+html:not([data-theme="simple"]) .portal-btn,
+html:not([data-theme="simple"]) .portal-btn.primary {
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 1px 0 0 rgba(255, 255, 255, 0.35), inset -1px 0 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.10);
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: HOVER — পুরনো background শর্টহ্যান্ড যেন শিন মুছে না দেয় ---
+   নিচের hover/active নিয়মগুলো v4-তে background শর্টহ্যান্ড সেট করে, যা
+   background-image মুছে দেয়। এখানে শুধু background-image আবার দেওয়া
+   হয়েছে — hover-এর fill (v4-এর 0.45–0.78) ছোঁয়া হয়নি, বাড়েওনি। */
+html:not([data-theme="simple"]) .btn-secondary:hover,
+html:not([data-theme="simple"]) .icon-btn:hover,
+html:not([data-theme="simple"]) .icon-btn.info:hover,
+html:not([data-theme="simple"]) .icon-btn.delete:hover,
+html:not([data-theme="simple"]) .icon-btn.cancel:hover,
+html:not([data-theme="simple"]) .icon-btn.success:hover,
+html:not([data-theme="simple"]) .icon-btn.save:hover,
+html:not([data-theme="simple"]) .icon-btn.restore:hover,
+html:not([data-theme="simple"]) .icon-btn.edit:hover,
+html:not([data-theme="simple"]) .back-btn:hover,
+html:not([data-theme="simple"]) .search-result-item:hover,
+html:not([data-theme="simple"]) .search-item:hover,
+html:not([data-theme="simple"]) .search-dropdown .item:hover,
+html:not([data-theme="simple"]) .search-dropdown.empty .item:hover,
+html:not([data-theme="simple"]) .data-table tr:hover td,
+html:not([data-theme="simple"]) .items-table tr:hover td,
+html:not([data-theme="simple"]) .pos-table tr:hover td,
+html:not([data-theme="simple"]) .return-table tr:hover td,
+html:not([data-theme="simple"]) .nav-link:hover,
+html:not([data-theme="simple"]) .nav-link.active,
+html:not([data-theme="simple"]) .toggle-btn:hover {
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%);
+}
+
+/* --- v11: HOVER — প্রাইমারি বাটন / সাবমিট / কার্ড-লিফট: base hover
+   box-shadow বদলে দেয়, তাই কাঁচের inset কিনারা + গভীর ছায়া ফিরিয়ে দেওয়া
+   হয়েছে; transform/filter আগের মতোই। background ছোঁয়া হয়নি। --- */
+html:not([data-theme="simple"]) .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 1px 0 0 rgba(255, 255, 255, 0.3), inset -1px 0 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.3), 0 14px 32px rgba(15, 118, 110, 0.30), 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 1px 0 0 rgba(255, 255, 255, 0.3), inset -1px 0 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.3), 0 14px 32px rgba(15, 118, 110, 0.30), 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+html:not([data-theme="simple"]) .card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(15, 23, 42, 0.08), 0 22px 52px rgba(15, 23, 42, 0.28), 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+/* ==========================================================================
+   v11 — July theme REWORK: জুলাই আন্দোলন (জুলাই ২০২৪, ঋতু নয়)
+   Snippet only — coordinator drops this into src/styles.css, replacing
+   the v10 monsoon July block (lines ~1099–1102, 1116, 1133–1134, 1275).
+   Palette: deep red primary on a warm cream base; text colours untouched
+   (text child owns them).
+   ========================================================================== */
+
+html[data-theme="july"] {
+  --primary: #b91c1c; --primary-dark: #7f1d1d; --primary-light: #dc2626;
+  --accent: #b91c1c; --background: #fdf6ec;
+}
+
+html[data-theme="july"] body { background: #fbeedc; }
+
+html[data-theme="july"] .login-shell .glow-one { background: radial-gradient(circle, rgba(220, 38, 38, 0.30), transparent 70%); }
+html[data-theme="july"] .login-shell .glow-two { background: radial-gradient(circle, rgba(185, 28, 28, 0.22), transparent 70%); }
+
+html[data-theme="july"] .theme-fx .fx-glow-a { background: radial-gradient(circle, rgba(220, 38, 38, 0.34), transparent 70%); }
+html[data-theme="july"] .theme-fx .fx-glow-b { background: radial-gradient(circle, rgba(185, 28, 28, 0.24), transparent 70%); }
+
+html[data-theme="july"] .theme-fx .fx-scene { background-image: url('/assets/seasons/july.webp'); }
+
+/* ============================================================================
+   v12 (2026-12-01) — user: "ছবি চেঞ্জ করার দরকার নাই... ঘোলা ভাবটা দশ
+   পার্সেন্ট করে কম করো... ওয়াটার ট্রান্সপারেন্ট করো"
+   (1) HAZE -10% per season: CSS filter ONLY — no image file touched.
+       Per-season contrast from PIL Laplacian simulation (vs vivid v7):
+       hemonto 1.20 (H 63.4→57.1), borsha 1.40 (60.9→54.6),
+       grishmo 1.10 (51.7→46.3), sheet 1.08 (37.5→33.7),
+       shorot 1.04 (33.0→29.9), bosonto 1.03 (26.5→23.8),
+       july 1.12 (lap +10.1%, no vivid reference).
+       Opacity stays 1 — 1 IS the maximum (100%); "এক আছে তো দশ করো"
+       cannot mean opacity 10, and 0.1 would make the scene vanish.
+   v13 (2026-12-02) — user: "ঘোলা ভাবটা আরো বিশ বিশ পার্সেন্ট করে
+   কমাও" — HAZE −20% MORE on top of v12 (H_v13 = 0.8 × H_v12),
+   contrast ONLY, glass untouched. Final values (browser-verified,
+   all PASS ±3 pts): hemonto 1.46 (H 55.8→45.4), borsha 1.60
+   (55.0→43.4), grishmo 1.24 (45.3→36.2), sheet 1.20 (31.9→23.4),
+   shorot 1.10 (29.2→23.7), bosonto 1.07 (23.2→18.7), july 1.48
+   (lap +18.3% vs v12). Round 1 had bosonto 1.10 (overshoot −3.1)
+   and july 1.42 (+16.5%); round 2 fixed both.
+   (2) WATER glass: middle almost fully clear; 2px bright rim, corner
+       glints, diagonal sheen from v11 stay; backdrop-filter stays none
+       (clear water, never frosted). Fills lowered: login card 0.04→0.03
+       base → 0.015→0.01; cards 0.04 → 0.015; sidebar/header/clock
+       0.06 → 0.02; secondary buttons + theme/lang pills 0.06/0.10 → 0.02/0.03;
+       primary teal 0.20/0.22 → 0.12/0.14 (white-text legibility floor —
+       any clearer and the white label vanishes on the light scene).
+       Inputs/tables/modals/dropdowns/pill hover+active states untouched.
+   Login-card radius 24px (v11.1) untouched. v11 text colours + no-halo rule untouched.
+   ========================================================================== */
+/* v13 (2026-12-02) — user: "সিনারি না বদল করে প্রত্যেকটা ছবির যে
+   হোয়াইটনেস আছে সেটাকে আরো বিশ পার্সেন্ট করে কমাও। অর্থাৎ ঘোলা ভাবটা
+   আরো বিশ বিশ পার্সেন্ট করে কমাও।" — HAZE −20% MORE on top of v12
+   (H_v13 = 0.8 × H_v12), CSS contrast ONLY, no image touched, glass
+   untouched. Round 1 values from PIL sim (calibrated on v12 browser
+   ratios): hemonto 1.46, borsha 1.60, grishmo 1.24, sheet 1.20,
+   shorot 1.10, bosonto 1.10, july 1.42. Browser verification decides.
+   *** v14 (2026-12-02) REVERTED — user rejected the contrast method
+   ("contrast বাড়ানো হয়নি-বলা কাজ, ন্যাচারাল রং চাই"): all 7 per-theme
+   contrast rules below were DELETED. .fx-scene filter is back to none
+   (v8 rule, lines ~3000-3002). Sharpness now comes from SVG
+   feConvolveMatrix sharpening (v14 block at end of file), colour
+   untouched. *** */
+
+/* --- v12: water glass — login card (base fill only; glints/sheen stay) --- */
+html:not([data-theme="simple"]) .login-shell .credential-card {
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 253, 247, 0.01));
+}
+
+/* --- v12: water glass — page cards (fill 0.04 → 0.015) --- */
+html:not([data-theme="simple"]) .card,
+html:not([data-theme="simple"]) .stat-card,
+html:not([data-theme="simple"]) .premium-card,
+html:not([data-theme="simple"]) .action-btn {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+/* --- v12: water glass — sidebar / header / clock (fill 0.06 → 0.02) --- */
+html:not([data-theme="simple"]) .sidebar,
+html:not([data-theme="simple"]) .top-header,
+html:not([data-theme="simple"]) .current-time {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* --- v12: water glass — primary buttons (teal 0.20/0.22 → 0.12/0.14; white-text floor) --- */
+html:not([data-theme="simple"]) .btn-primary,
+html:not([data-theme="simple"]) .login-shell .submit-button {
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(13, 92, 86, 0.14));
+}
+html:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, rgba(15, 118, 110, 0.05), rgba(13, 92, 86, 0.06));
+}
+
+/* --- v12: water glass — secondary / icon / back buttons (fill 0.06 → 0.02) --- */
+html:not([data-theme="simple"]) .btn-secondary,
+html:not([data-theme="simple"]) .icon-btn,
+html:not([data-theme="simple"]) .back-btn,
+html:not([data-theme="simple"]) .btn-modern-secondary {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* --- v12: water glass — theme menu + language switcher (0.10/0.06 → 0.03/0.02) --- */
+html:not([data-theme="simple"]) .theme-menu {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+html:not([data-theme="simple"]) .theme-btn,
+html:not([data-theme="simple"]) .lang-switcher {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* ==========================================================================
+   v14 (2026-12-02) — SHARPEN WITHOUT COLOUR CHANGE (user rejected v12/v13
+   contrast: "contrast বাড়ানো হয়নি-বলা কাজ, ন্যাচারাল রং চাই, প্যাটার্ন
+   হুবহু একই রেখে শুধু শার্প")
+   v13 contrast rules deleted above (revert). Sharpness now comes from an
+   SVG feConvolveMatrix 3x3 kernel per season (defs in src/index.html):
+   centre 1+4k, 4 neighbours -k, corners 0 — kernel sums to 1, so
+   brightness/saturation/colour do not move (PIL sim: max |dMeanRGB|
+   <= 0.2 at the chosen k). Target was H = 5% (lap = 0.95 x vivid lap);
+   honest clean limit: clip (pixels hitting 0/255) must not rise > ~1pt,
+   so H = 5% is NOT reached everywhere — see k table. No image touched.
+   k (PIL sim, browser pipeline 1280x720 cover -> 800x533 lap):
+     hemonto 0.45 (need 2.70x, clean max ~2.05x -> H ~28%)
+     borsha  1.00 (need 2.52x, k=1.0 gives 2.16x -> H ~18.5%; k>1 untested)
+     grishmo 0.35 (need 2.08x, gives ~2.02x -> H ~8%)
+     sheet   0.35 (need 1.74x, gives ~1.71x -> H ~6.5%)
+     shorot  0.15 (need 1.45x, gives ~1.38x -> H ~9%; clip +1.1pt, eye-check)
+     bosonto 0.10 (need 1.34x, gives ~1.26x -> H ~10.5%; clip +1.06pt)
+     july    0.15 (no vivid ref; same k range, lap +~22% in sim)
+   Browser verification (real screenshots, before/after lap) decides;
+   if url() renders but lap does not rise, fallback is PIL unsharp-mask
+   on the webp files (then sha256 before/after must be reported).
+   Scene opacity stays 1 (v8 rule untouched).
+   ========================================================================== */
+html[data-theme="hemonto"] .theme-fx .fx-scene { filter: url(#ipcs-sharpen-hemonto); }
+html[data-theme="borsha"] .theme-fx .fx-scene { filter: url(#ipcs-sharpen-borsha); }
+html[data-theme="grishmo"] .theme-fx .fx-scene { filter: url(#ipcs-sharpen-grishmo); }
+html[data-theme="sheet"] .theme-fx .fx-scene { filter: url(#ipcs-sharpen-sheet); }
+html[data-theme="shorot"] .theme-fx .fx-scene { filter: url(#ipcs-sharpen-shorot); }
+html[data-theme="bosonto"] .theme-fx .fx-scene { filter: url(#ipcs-sharpen-bosonto); }
+html[data-theme="july"] .theme-fx .fx-scene { filter: url(#ipcs-sharpen-july); }
+
+/* ==========================================================================
+   v14 (2026-12-02) — WATER-CLEAR GLASS, ZERO FILL (user: "কাচ পানির মতো
+   স্বচ্ছ চাই, সাদা ফিল শূন্য")
+   Every ACTIVE white/near-white fill -> 0 / transparent, in season mode
+   only ('simple' untouched). Verified by browser probe (computed style is
+   truth — most of the ~374 white rgba()s in this file are superseded).
+   What STAYS: 2px bright borders, corner glints, diagonal 115deg sheen,
+   top sheen, radius 24px, text #0f172a, NO white halo, backdrop-filter none.
+   What GOES (probe-measured, hemonto):
+     login card base 0.015/0.01, demo-box 0.08, input-wrap 0.06 (focus 0.10),
+     inputs/selects/search 0.06 (focus 0.10), cards/stat-cards 0.015-0.02,
+     sidebar/header/clock 0.02, secondary/icon/back buttons 0.02,
+     theme menu 0.03 / pills 0.02 / menu-button active tint 0.08,
+     nav-link hover tint 0.08, nav-link active teal gradient 0.10,
+     table th 0.08 (!important), even rows 0.03, row hover 0.08,
+     modal + dropdowns 0.10 cream, swal2 popup 0.20 cream (!important),
+     loading overlay 0.08, portal card 0.04, portal buttons 0.06/0.10,
+     portal primary teal 0.22 color-mix, portal highlight 0.06/0.04,
+     card-icons 0.12 pastel, badges/chips 0.10 (incl. coloured status
+     tints — "চিপ" is in the zero list, text still carries the meaning),
+     icon-circles/alerts 0.08-0.10 tints, bare <select> solid white.
+   Primary buttons (Sign-in/Add): teal fill -> 0, WHITE label + black
+   shadow (0.28) KEPT — eye-check decides if the shadow needs strength.
+   Portal primary keeps its DARK #0f172a label (v9/v11 design, not the
+   white-label Sign-in treatment). Invalid-field red tint (#fef2f2
+   !important) is a functional error state, NOT a glass fill — untouched.
+   SweetAlert buttons keep their inline colours (notification.ts,
+   out of scope) — only the popup fill goes to 0.
+   ========================================================================== */
+
+/* --- v14 glass: every fill -> transparent (background-color only;
+   background-image sheen/glint layers are NOT touched here) --- */
+html[data-theme]:not([data-theme="simple"]) .card,
+html[data-theme]:not([data-theme="simple"]) .stat-card,
+html[data-theme]:not([data-theme="simple"]) .premium-card,
+html[data-theme]:not([data-theme="simple"]) .action-btn,
+html[data-theme]:not([data-theme="simple"]) .card-lift,
+html[data-theme]:not([data-theme="simple"]) .sidebar,
+html[data-theme]:not([data-theme="simple"]) .top-header,
+html[data-theme]:not([data-theme="simple"]) .current-time,
+html[data-theme]:not([data-theme="simple"]) .btn-secondary,
+html[data-theme]:not([data-theme="simple"]) .icon-btn,
+html[data-theme]:not([data-theme="simple"]) .back-btn,
+html[data-theme]:not([data-theme="simple"]) .btn-modern-secondary,
+html[data-theme]:not([data-theme="simple"]) .theme-menu,
+html[data-theme]:not([data-theme="simple"]) .theme-btn,
+html[data-theme]:not([data-theme="simple"]) .lang-switcher,
+html[data-theme]:not([data-theme="simple"]) .login-shell .input-wrap,
+html[data-theme]:not([data-theme="simple"]) .login-shell .demo-box,
+html[data-theme]:not([data-theme="simple"]) .input-group input,
+html[data-theme]:not([data-theme="simple"]) .input-group select,
+html[data-theme]:not([data-theme="simple"]) .input-group textarea,
+html[data-theme]:not([data-theme="simple"]) .input-wrapper input,
+html[data-theme]:not([data-theme="simple"]) .search-bar,
+html[data-theme]:not([data-theme="simple"]) .search-box,
+html[data-theme]:not([data-theme="simple"]) .search-wrapper,
+html[data-theme]:not([data-theme="simple"]) .search-glass-group,
+html[data-theme]:not([data-theme="simple"]) .search-input-wrapper,
+html[data-theme]:not([data-theme="simple"]) .filter-select,
+html[data-theme]:not([data-theme="simple"]) .form-select,
+html[data-theme]:not([data-theme="simple"]) .filter-section select,
+html[data-theme]:not([data-theme="simple"]) .branch-selector select,
+html[data-theme]:not([data-theme="simple"]) .filter-controls select,
+html[data-theme]:not([data-theme="simple"]) select,
+html[data-theme]:not([data-theme="simple"]) .modal-content,
+html[data-theme]:not([data-theme="simple"]) .search-results-dropdown,
+html[data-theme]:not([data-theme="simple"]) .luxury-dropdown,
+html[data-theme]:not([data-theme="simple"]) .search-dropdown,
+html[data-theme]:not([data-theme="simple"]) .loading-overlay,
+html[data-theme]:not([data-theme="simple"]) .portal-card,
+html[data-theme]:not([data-theme="simple"]) .portal-btn,
+html[data-theme]:not([data-theme="simple"]) .form-card-modern,
+html[data-theme]:not([data-theme="simple"]) .modern-upload-wrapper,
+html[data-theme]:not([data-theme="simple"]) .module-header,
+html[data-theme]:not([data-theme="simple"]) .due-display-card,
+html[data-theme]:not([data-theme="simple"]) .stat-box,
+html[data-theme]:not([data-theme="simple"]) .glass,
+html[data-theme]:not([data-theme="simple"]) .login-shell .input-wrap:focus-within,
+html[data-theme]:not([data-theme="simple"]) .input-group input:focus,
+html[data-theme]:not([data-theme="simple"]) .input-group select:focus,
+html[data-theme]:not([data-theme="simple"]) .input-group textarea:focus,
+html[data-theme]:not([data-theme="simple"]) .input-wrapper input:focus,
+html[data-theme]:not([data-theme="simple"]) .search-bar:focus-within,
+html[data-theme]:not([data-theme="simple"]) .data-table tbody tr:nth-child(even) td,
+html[data-theme]:not([data-theme="simple"]) .items-table tbody tr:nth-child(even) td,
+html[data-theme]:not([data-theme="simple"]) .pos-table tbody tr:nth-child(even) td,
+html[data-theme]:not([data-theme="simple"]) .return-table tbody tr:nth-child(even) td {
+  background-color: transparent;
+}
+
+/* --- v14 glass: table header (v9 sets it with !important) --- */
+html[data-theme]:not([data-theme="simple"]) .data-table th,
+html[data-theme]:not([data-theme="simple"]) .items-table th,
+html[data-theme]:not([data-theme="simple"]) .pos-table th,
+html[data-theme]:not([data-theme="simple"]) .return-table th {
+  background-color: transparent !important;
+}
+
+/* --- v14 glass: SweetAlert popup (v9 sets it with !important; beats the
+   inline background:#ffffff in notification.ts too) --- */
+html[data-theme]:not([data-theme="simple"]) .swal2-popup {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- v14 glass: hover / active / pressed fills -> transparent --- */
+html[data-theme]:not([data-theme="simple"]) .nav-link:hover,
+html[data-theme]:not([data-theme="simple"]) .nav-link:active,
+html[data-theme]:not([data-theme="simple"]) .toggle-btn:hover,
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover,
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active,
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:active,
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active,
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button:active,
+html[data-theme]:not([data-theme="simple"]) .theme-btn:active,
+html[data-theme]:not([data-theme="simple"]) .data-table tr:hover td,
+html[data-theme]:not([data-theme="simple"]) .items-table tr:hover td,
+html[data-theme]:not([data-theme="simple"]) .pos-table tr:hover td,
+html[data-theme]:not([data-theme="simple"]) .return-table tr:hover td,
+html[data-theme]:not([data-theme="simple"]) .btn-secondary:hover,
+html[data-theme]:not([data-theme="simple"]) .btn-secondary:active,
+html[data-theme]:not([data-theme="simple"]) .icon-btn:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn:active,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.info:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.delete:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.cancel:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.success:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.save:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.restore:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.edit:hover,
+html[data-theme]:not([data-theme="simple"]) .back-btn:hover,
+html[data-theme]:not([data-theme="simple"]) .back-btn:active,
+html[data-theme]:not([data-theme="simple"]) .search-result-item:hover,
+html[data-theme]:not([data-theme="simple"]) .search-item:hover,
+html[data-theme]:not([data-theme="simple"]) .search-dropdown .item:hover,
+html[data-theme]:not([data-theme="simple"]) .search-dropdown.empty .item:hover,
+html[data-theme]:not([data-theme="simple"]) .portal-btn:hover,
+html[data-theme]:not([data-theme="simple"]) .portal-btn:active,
+html[data-theme]:not([data-theme="simple"]) .portal-btn.primary,
+html[data-theme]:not([data-theme="simple"]) .portal-btn.primary:hover,
+html[data-theme]:not([data-theme="simple"]) .portal-btn.primary:active,
+html[data-theme]:not([data-theme="simple"]) .btn-primary:hover,
+html[data-theme]:not([data-theme="simple"]) .btn-primary:active,
+html[data-theme]:not([data-theme="simple"]) .login-shell .submit-button:hover:not(:disabled),
+html[data-theme]:not([data-theme="simple"]) .card-lift:hover {
+  background-color: transparent;
+}
+
+/* --- v14 glass: chips / badges / icon circles / alert tints -> transparent
+   (same selector lists as the v9 rules, so specificity ties and this last
+   block wins; text colour still carries the status meaning) --- */
+html[data-theme]:not([data-theme="simple"]) .stock-badge,
+html[data-theme]:not([data-theme="simple"]) .type-badge,
+html[data-theme]:not([data-theme="simple"]) .badge-role,
+html[data-theme]:not([data-theme="simple"]) .status-badge,
+html[data-theme]:not([data-theme="simple"]) .status-pill,
+html[data-theme]:not([data-theme="simple"]) .date-badge,
+html[data-theme]:not([data-theme="simple"]) .shipment-tag,
+html[data-theme]:not([data-theme="simple"]) .rule-badge,
+html[data-theme]:not([data-theme="simple"]) .badge,
+html[data-theme]:not([data-theme="simple"]) .balance-badge.text-muted,
+html[data-theme]:not([data-theme="simple"]) .status-badge.paid,
+html[data-theme]:not([data-theme="simple"]) .type-badge.purchase,
+html[data-theme]:not([data-theme="simple"]) .status-pill.paid,
+html[data-theme]:not([data-theme="simple"]) .balance-badge.positive,
+html[data-theme]:not([data-theme="simple"]) .stock-badge:not(.low),
+html[data-theme]:not([data-theme="simple"]) .status-badge.due,
+html[data-theme]:not([data-theme="simple"]) .stock-badge.low,
+html[data-theme]:not([data-theme="simple"]) .type-badge.adjustment,
+html[data-theme]:not([data-theme="simple"]) .status-pill.due,
+html[data-theme]:not([data-theme="simple"]) .balance-badge.negative,
+html[data-theme]:not([data-theme="simple"]) .date-badge.expired,
+html[data-theme]:not([data-theme="simple"]) .status-badge.partial,
+html[data-theme]:not([data-theme="simple"]) .status-pill.partial,
+html[data-theme]:not([data-theme="simple"]) .type-badge.sales,
+html[data-theme]:not([data-theme="simple"]) .status-badge.in-transit,
+html[data-theme]:not([data-theme="simple"]) .badge-digital,
+html[data-theme]:not([data-theme="simple"]) .alert-item.warning,
+html[data-theme]:not([data-theme="simple"]) .alert-item.danger,
+html[data-theme]:not([data-theme="simple"]) .alert-item.info,
+html[data-theme]:not([data-theme="simple"]) .blue .icon-circle,
+html[data-theme]:not([data-theme="simple"]) .stat-box.blue .icon,
+html[data-theme]:not([data-theme="simple"]) .teal .icon-circle,
+html[data-theme]:not([data-theme="simple"]) .amber .icon-circle,
+html[data-theme]:not([data-theme="simple"]) .red .icon-circle,
+html[data-theme]:not([data-theme="simple"]) .stat-box.red .icon,
+html[data-theme]:not([data-theme="simple"]) .stat-box.orange .icon,
+html[data-theme]:not([data-theme="simple"]) .action-btn .icon,
+html[data-theme]:not([data-theme="simple"]) .role-icon,
+html[data-theme]:not([data-theme="simple"]) .user-avatar,
+html[data-theme]:not([data-theme="simple"]) .card-icon.blue,
+html[data-theme]:not([data-theme="simple"]) .card-icon.teal,
+html[data-theme]:not([data-theme="simple"]) .card-icon.amber,
+html[data-theme]:not([data-theme="simple"]) .card-icon.primary {
+  background-color: transparent;
+}
+
+/* --- v14 glass: login card — base fill layer -> 0, glints + 115deg sheen
+   + top sheen stay exactly as v12 --- */
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card {
+  background-color: transparent;
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%), linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 253, 247, 0));
+}
+
+/* --- v14 glass: primary buttons (Sign-in/Add) — teal fill -> 0, glints +
+   115deg sheen + top sheen stay; white label + black shadow (0.28) kept --- */
+html[data-theme]:not([data-theme="simple"]) .btn-primary,
+html[data-theme]:not([data-theme="simple"]) .login-shell .submit-button {
+  background-color: transparent;
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, rgba(15, 118, 110, 0), rgba(13, 92, 86, 0));
+}
+html[data-theme]:not([data-theme="simple"]) .login-shell .submit-button:disabled {
+  background-color: transparent;
+  background-image: radial-gradient(circle 55px at 0% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 55px at 100% 100%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, rgba(15, 118, 110, 0), rgba(13, 92, 86, 0));
+}
+
+/* --- v14 glass: portal highlight card — tint fill layer -> 0, glints +
+   115deg sheen + top sheen stay --- */
+html[data-theme]:not([data-theme="simple"]) .portal-card.highlight {
+  background-color: transparent;
+  background-image: radial-gradient(circle 90px at 0% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%), radial-gradient(circle 90px at 100% 100%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%), linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.05) 52%, transparent 65%), linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%), linear-gradient(135deg, rgba(240, 253, 250, 0), rgba(255, 255, 255, 0));
+}
+
+/* --- v14 glass: active nav link — teal gradient -> none (dark text stays) --- */
+html[data-theme]:not([data-theme="simple"]) .nav-link.active {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* --- v14 glass: primary-button label shadow strengthened (eye-check:
+   with the teal fill at 0, the white Sign-in/Add label on the light scene
+   was barely readable at 0.28 — task permits a slightly stronger shadow.
+   0.28 -> 0.45, blur 2px -> 3px. White label kept, no fill restored. --- */
+html[data-theme]:not([data-theme="simple"]) .btn-primary,
+html[data-theme]:not([data-theme="simple"]) .login-shell .submit-button {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   v15 (2026-12-02) — MILKY OVERLAYS REMOVED (তদন্ত ১ + ২)
+   তদন্ত ১: সিনের milky ছবির নিজের পিক্সেল থেকে — ব্রাউজার সিনে সাদা যোগ
+   করে না; কার্ডের milky ১০০% CSS ওভারলে থেকে (v14 শুধু background-color
+   শূন্য করেছিল, v11-এর সাদা glint/sheen background-image স্ট্যাক রেখে
+   দিয়েছিল)। তদন্ত ২: ছবির নরম আকাশ/জলরং স্টাইলটাই milky — কম-ফ্রিকোয়েন্সি
+   হেজ নয়; webp ফাইলে কিছু বসানো হয়নি (v14 SVG শার্পেনই যথেষ্ট, ফাইলে
+   USM বসালে ডাবল-শার্পেন হতো)। এটাই সৎ সীমা।
+   যা যায়: (ক) .fx-glow-a/b (খ) .fx-fog (গ) .fx-cloud (ঘ) .fx-sunbreak
+   (ঙ) কার্ডের v11 background-image স্ট্যাক (চ) ২px সাদা বর্ডার + inset
+   সাদা শ্যাডো (ছ) .btn-primary::after শিন। যা থাকে: কনটেন্ট অ্যানিমেশন
+   (সূর্যের ডিস্ক, তুষার, কাশফুল, পাপড়ি, পাখি, বৃষ্টি, ঢেউ), keyframes
+   (fx-glow-pulse / fx-fog-drift / fx-drift / fx-sunbreak অক্ষত — শুধু
+   এলিমেন্ট display:none), .fx-wash (display:none আগেই), body transparent,
+   .fx-scene opacity ১ + SVG শার্পেন (v14), লেখা #0f172a, radius ২৪px,
+   backdrop-filter none, কোনো ফিল ফেরানো হয়নি, contrast/saturation/
+   brightness ছোঁয়া হয়নি। 'simple' মোড আগের মতোই অছোঁয়া।
+   ========================================================================== */
+
+/* --- v15: scene washes OFF — glow-a/b, fog, cloud, sunbreak ---
+   display:none: ওয়াশ শূন্য, keyframes অক্ষত, অন্য কিছু ভাঙে না। */
+html[data-theme]:not([data-theme="simple"]) .theme-fx .fx-glow-a,
+html[data-theme]:not([data-theme="simple"]) .theme-fx .fx-glow-b,
+html[data-theme]:not([data-theme="simple"]) .theme-fx .fx-fog,
+html[data-theme]:not([data-theme="simple"]) .theme-fx .fx-cloud,
+html[data-theme]:not([data-theme="simple"]) .theme-fx .fx-sunbreak {
+  display: none;
+}
+
+/* --- v15: primary-button moving sheen OFF — অ্যাপে সাদা-আঁকা একমাত্র
+   সিউডো-এলিমেন্ট; content:none হলে আর জন্মায় না। --- */
+html[data-theme]:not([data-theme="simple"]) .btn-primary::after {
+  content: none;
+  display: none;
+  animation: none;
+}
+
+/* --- v15: hairline glass — glint/sheen/top-sheen স্ট্যাক OFF, ২px সাদা
+   ফ্রেম -> ১px হেয়ারলাইন উজ্জ্বল ধার, inset সাদা শ্যাডো OFF ---
+   background-image:none: v10/v11/v12/v14-এর সব স্ট্যাক লেয়ার মরে
+   (কোণার glint ০.৮৫/০.৭, ১১৫° sheen ০.১৪, টপ sheen ০.১০, আর আগেই-শূন্য
+   teal/fill লেয়ারগুলো)। background-color ছোঁয়া হয়নি — v14-এর
+   transparent-ই থাকে, কোনো ফিল ফেরে না। box-shadow-এ শুধু গাঢ় ড্রপ
+   শ্যাডো থাকে, যাতে কার্ড/বাটন যে কার্ড/বাটন তা চেনা যায়। --- */
+html[data-theme]:not([data-theme="simple"]) .login-shell .credential-card,
+html[data-theme]:not([data-theme="simple"]) .card,
+html[data-theme]:not([data-theme="simple"]) .stat-card,
+html[data-theme]:not([data-theme="simple"]) .premium-card,
+html[data-theme]:not([data-theme="simple"]) .action-btn,
+html[data-theme]:not([data-theme="simple"]) .card-lift,
+html[data-theme]:not([data-theme="simple"]) .sidebar,
+html[data-theme]:not([data-theme="simple"]) .top-header,
+html[data-theme]:not([data-theme="simple"]) .current-time,
+html[data-theme]:not([data-theme="simple"]) .btn-primary,
+html[data-theme]:not([data-theme="simple"]) .login-shell .submit-button,
+html[data-theme]:not([data-theme="simple"]) .login-shell .submit-button:disabled,
+html[data-theme]:not([data-theme="simple"]) .btn-secondary,
+html[data-theme]:not([data-theme="simple"]) .icon-btn,
+html[data-theme]:not([data-theme="simple"]) .back-btn,
+html[data-theme]:not([data-theme="simple"]) .btn-modern-secondary,
+html[data-theme]:not([data-theme="simple"]) .theme-menu,
+html[data-theme]:not([data-theme="simple"]) .theme-btn,
+html[data-theme]:not([data-theme="simple"]) .lang-switcher,
+html[data-theme]:not([data-theme="simple"]) .login-shell .input-wrap,
+html[data-theme]:not([data-theme="simple"]) .input-group input,
+html[data-theme]:not([data-theme="simple"]) .input-group select,
+html[data-theme]:not([data-theme="simple"]) .input-group textarea,
+html[data-theme]:not([data-theme="simple"]) .input-wrapper input,
+html[data-theme]:not([data-theme="simple"]) .search-bar,
+html[data-theme]:not([data-theme="simple"]) .search-box,
+html[data-theme]:not([data-theme="simple"]) .search-wrapper,
+html[data-theme]:not([data-theme="simple"]) .search-glass-group,
+html[data-theme]:not([data-theme="simple"]) .search-input-wrapper,
+html[data-theme]:not([data-theme="simple"]) .filter-select,
+html[data-theme]:not([data-theme="simple"]) .form-select,
+html[data-theme]:not([data-theme="simple"]) .filter-section select,
+html[data-theme]:not([data-theme="simple"]) .branch-selector select,
+html[data-theme]:not([data-theme="simple"]) .filter-controls select,
+html[data-theme]:not([data-theme="simple"]) select,
+html[data-theme]:not([data-theme="simple"]) .search-results-dropdown,
+html[data-theme]:not([data-theme="simple"]) .luxury-dropdown,
+html[data-theme]:not([data-theme="simple"]) .search-dropdown,
+html[data-theme]:not([data-theme="simple"]) .modal-content,
+html[data-theme]:not([data-theme="simple"]) .data-table,
+html[data-theme]:not([data-theme="simple"]) .items-table,
+html[data-theme]:not([data-theme="simple"]) .pos-table,
+html[data-theme]:not([data-theme="simple"]) .return-table,
+html[data-theme]:not([data-theme="simple"]) .form-card-modern,
+html[data-theme]:not([data-theme="simple"]) .modern-upload-wrapper,
+html[data-theme]:not([data-theme="simple"]) .module-header,
+html[data-theme]:not([data-theme="simple"]) .due-display-card,
+html[data-theme]:not([data-theme="simple"]) .stat-box,
+html[data-theme]:not([data-theme="simple"]) .portal-card,
+html[data-theme]:not([data-theme="simple"]) .portal-card.highlight,
+html[data-theme]:not([data-theme="simple"]) .portal-btn,
+html[data-theme]:not([data-theme="simple"]) .portal-btn.primary {
+  background-image: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18), 0 3px 8px rgba(15, 23, 42, 0.10);
+}
+
+/* --- v15: hover / active / pressed — v11 hover ব্লক hover-এ স্ট্যাক
+   ফিরিয়ে দিত; এখানে শুধু background-image:none, বর্ডার ছোঁয়া হয়নি। --- */
+html[data-theme]:not([data-theme="simple"]) .btn-secondary:hover,
+html[data-theme]:not([data-theme="simple"]) .btn-secondary:active,
+html[data-theme]:not([data-theme="simple"]) .icon-btn:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn:active,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.info:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.delete:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.cancel:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.success:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.save:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.restore:hover,
+html[data-theme]:not([data-theme="simple"]) .icon-btn.edit:hover,
+html[data-theme]:not([data-theme="simple"]) .back-btn:hover,
+html[data-theme]:not([data-theme="simple"]) .back-btn:active,
+html[data-theme]:not([data-theme="simple"]) .search-result-item:hover,
+html[data-theme]:not([data-theme="simple"]) .search-item:hover,
+html[data-theme]:not([data-theme="simple"]) .search-dropdown .item:hover,
+html[data-theme]:not([data-theme="simple"]) .search-dropdown.empty .item:hover,
+html[data-theme]:not([data-theme="simple"]) .data-table tr:hover td,
+html[data-theme]:not([data-theme="simple"]) .items-table tr:hover td,
+html[data-theme]:not([data-theme="simple"]) .pos-table tr:hover td,
+html[data-theme]:not([data-theme="simple"]) .return-table tr:hover td,
+html[data-theme]:not([data-theme="simple"]) .nav-link:hover,
+html[data-theme]:not([data-theme="simple"]) .nav-link:active,
+html[data-theme]:not([data-theme="simple"]) .nav-link.active,
+html[data-theme]:not([data-theme="simple"]) .toggle-btn:hover,
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:hover,
+html[data-theme]:not([data-theme="simple"]) .theme-menu button.active,
+html[data-theme]:not([data-theme="simple"]) .theme-menu button:active,
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button.active,
+html[data-theme]:not([data-theme="simple"]) .lang-switcher button:active,
+html[data-theme]:not([data-theme="simple"]) .theme-btn:active,
+html[data-theme]:not([data-theme="simple"]) .portal-btn:hover,
+html[data-theme]:not([data-theme="simple"]) .portal-btn:active,
+html[data-theme]:not([data-theme="simple"]) .portal-btn.primary:hover,
+html[data-theme]:not([data-theme="simple"]) .portal-btn.primary:active,
+html[data-theme]:not([data-theme="simple"]) .btn-primary:hover,
+html[data-theme]:not([data-theme="simple"]) .btn-primary:active,
+html[data-theme]:not([data-theme="simple"]) .login-shell .submit-button:hover:not(:disabled),
+html[data-theme]:not([data-theme="simple"]) .card-lift:hover {
+  background-image: none;
+}
+
+/* --- v15: hover lift — inset সাদা ছাড়া শুধু ড্রপ শ্যাডো (v11-এর গাঢ়
+   অংশটুকুই, transform/filter আগের মতোই)। --- */
+html[data-theme]:not([data-theme="simple"]) .btn-primary:hover,
+html[data-theme]:not([data-theme="simple"]) .login-shell .submit-button:hover:not(:disabled) {
+  box-shadow: 0 14px 32px rgba(15, 118, 110, 0.30), 0 3px 8px rgba(15, 23, 42, 0.12);
+}
+html[data-theme]:not([data-theme="simple"]) .card-lift:hover {
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.28), 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+/* --- v15: table header edge — v11-এর ২px সাদা border-bottom (!important)
+   -> ১px হেয়ারলাইন; inset সাদা শ্যাডো OFF। --- */
+html[data-theme]:not([data-theme="simple"]) .data-table th,
+html[data-theme]:not([data-theme="simple"]) .items-table th,
+html[data-theme]:not([data-theme="simple"]) .pos-table th,
+html[data-theme]:not([data-theme="simple"]) .return-table th {
+  background-image: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   v16 — REALISTIC animation pass (2026-12-02, user: "আম কাঠাল পাতা
+   প্রজাপতি সব রিয়েল অ্যানিমেশন দেও")
+   শুধু এই ব্লকটাই নতুন: নিচের নিয়মগুলো ফাইলের আগের একই নামের
+   keyframes/নিয়মকে override করে (পরে লেখা keyframes জেতে) — পুরনো
+   কোনো নিয়ম এডিট/মোছা হয়নি, ছবি ছোঁয়া হয়নি, Ken Burns প্যান
+   (fx-scene-pan) অছোঁয়া। শুধু transform/opacity অ্যানিমেশন, এলিমেন্ট
+   সংখ্যা একই।
+   ========================================================================== */
+
+/* বর্ষা: বৃষ্টির ফোঁটা — লম্বা (26px), হালকা কোণে (12°) তির্যক পড়ে */
+.theme-fx .fx-rain {
+  width: 2px;
+  height: 26px;
+  background: linear-gradient(to bottom, transparent, rgba(147, 197, 253, 0.35) 30%, rgba(2, 132, 199, 0.7));
+}
+@keyframes fx-rain-fall {
+  from { transform: translate(0, -4vh) rotate(12deg); }
+  to { transform: translate(-3.5vw, 108vh) rotate(12deg); }
+}
+
+/* হেমন্ত: পাতা — শিরা + শেডিং, বাতাসে উল্টে-পাল্টে (scaleX ফ্লিপ) পড়ে */
+.theme-fx .fx-leaf {
+  border-radius: 70% 6px 70% 6px;
+  background: linear-gradient(135deg, #fde047 0%, #facc15 45%, #a16207 100%);
+  box-shadow: inset 0 0 4px rgba(120, 80, 0, 0.35);
+}
+.theme-fx .fx-leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(45deg, transparent 47%, rgba(120, 53, 15, 0.55) 50%, transparent 53%);
+}
+@keyframes fx-leaf-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg) scaleX(1); }
+  25% { transform: translate3d(18px, 25vh, 0) rotate(120deg) scaleX(0.55); }
+  50% { transform: translate3d(-14px, 52vh, 0) rotate(230deg) scaleX(-1); }
+  75% { transform: translate3d(16px, 78vh, 0) rotate(320deg) scaleX(-0.55); }
+  100% { transform: translate3d(0, 108vh, 0) rotate(430deg) scaleX(1); }
+}
+
+/* বসন্ত: পাপড়ি — আসল পাপড়ির আকৃতি + শিরা, দুলে-উল্টে পড়ে */
+.theme-fx .fx-petal {
+  border-radius: 60% 4px 60% 60%;
+  background: radial-gradient(circle at 35% 30%, #fbcfe8 0%, #f472b6 45%, #be185d 100%);
+}
+.theme-fx .fx-petal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(45deg, transparent 47%, rgba(190, 24, 93, 0.45) 50%, transparent 53%);
+}
+@keyframes fx-petal-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg) scaleX(1); }
+  25% { transform: translate3d(-20px, 26vh, 0) rotate(110deg) scaleX(0.55); }
+  50% { transform: translate3d(14px, 52vh, 0) rotate(210deg) scaleX(-1); }
+  75% { transform: translate3d(-12px, 78vh, 0) rotate(290deg) scaleX(-0.55); }
+  100% { transform: translate3d(-4px, 108vh, 0) rotate(370deg) scaleX(1); }
+}
+
+/* পাখি (শরৎ/বসন্ত/জুলাই): বাঁকা পথে ওড়ে — ওঠা-নামা + মোড়ে হেলে যায় */
+@keyframes fx-bird-fly {
+  0% { transform: translate(-6vw, 0) rotate(0deg); }
+  20% { transform: translate(18vw, -18px) rotate(-3deg); }
+  40% { transform: translate(42vw, 6px) rotate(2deg); }
+  60% { transform: translate(66vw, -14px) rotate(-2deg); }
+  80% { transform: translate(88vw, 4px) rotate(2deg); }
+  100% { transform: translate(112vw, 0) rotate(0deg); }
+}
+
+/* কাশফুল (শরৎ/হেমন্ত): পালকের মতো আঁশ — সরু সুতোর স্তর (::before/::after) */
+.theme-fx .fx-kash::before,
+.theme-fx .fx-kashwhite::before {
+  content: '';
+  position: absolute;
+  inset: -8px 2px 0;
+  border-radius: 50% 50% 0 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 1.5px 5px);
+  filter: blur(0.5px);
+  opacity: 0.85;
+}
+.theme-fx .fx-kash::after,
+.theme-fx .fx-kashwhite::after {
+  content: '';
+  position: absolute;
+  inset: -4px 4px 0;
+  border-radius: 50% 50% 0 0;
+  background: repeating-linear-gradient(90deg, rgba(254, 243, 199, 0.8) 0 1px, transparent 1px 6px);
+  opacity: 0.6;
+}
+
+/* v16: পাখি — ডানা ঝাপটানো (উপরের ডানা ওঠে, নিচের ডানা নামে) */
+.theme-fx .fx-bird .wing-up, .theme-fx .fx-bird .wing-down {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: fx-bird-flap 0.55s ease-in-out infinite alternate;
+}
+.theme-fx .fx-bird .wing-down { animation-delay: -0.27s; animation-name: fx-bird-flap-down; }
+@keyframes fx-bird-flap {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-34deg); }
+}
+@keyframes fx-bird-flap-down {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(34deg); }
+}
+
+/* v16: হাঁটা কৃষক — পা দোলায় (leg swing, 0.9s) */
+.theme-fx .fx-farmer-walk .leg-l, .theme-fx .fx-farmer-walk .leg-r {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: fx-leg-swing 0.9s ease-in-out infinite alternate;
+}
+.theme-fx .fx-farmer-walk .leg-r { animation-delay: -0.45s; }
+@keyframes fx-leg-swing {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(22deg); }
+}
+
+/* ==========================================================================
+   v17 — PHOTOREALISTIC cutouts (2026-12-02, user: সব আসল/real)
+   SVG/গ্রেডিয়েন্ট নকল (সূর্যের ডিস্ক, আম/কাঁঠাল, কাশফুল, চাষী,
+   প্রজাপতি, জুলাইয়ের লাল সূর্য) মোছা — বদলে public/assets/anim/
+   *.webp কাটআউট (PNG → lossy webp q82, alpha-সহ)। নতুন নিয়ম শুধু
+   এই ব্লকে (কম্পোনেন্ট CSS বাজেট ৮ kB — theme-effects.ts-এর ভিতরের
+   styles-এ বড় ব্লক বসানো হয়নি)। শুধু transform/opacity অ্যানিমেশন,
+   একটিমাত্র ব্যতিক্রম: নদীর background-position-x (নিচে)। Ken Burns
+   প্যান (fx-scene-pan) অছোঁয়া। উপাদান ~২০৫ → ২২০ (+১২ শিশির,
+   +৩ বড় তুষার, +১ নদীর streak, −১ কাটা চাষী; কুয়াশা ×৩
+   display:none থাকায় আঁকা নোড +১২)।
+   ========================================================================== */
+
+/* শরৎ: কাশফুল এখন <img> — v16-এর ::before/::after সুতোর স্তর নেভানো
+   (হেমন্তের .fx-kash-এর সুতো অক্ষত — সেটা এখনো CSS টাফ্ট)। */
+.theme-fx .fx-kashwhite::before,
+.theme-fx .fx-kashwhite::after {
+  content: none;
+}
+
+/* শরৎ: নদীর পানি চলমান — সিনের নদীর ব্যান্ডে (bottom ০–২২%)
+   চলমান হাইলাইট-স্ট্রিক স্তর + উপরে fade (mask)। সৎ সীমা: এটা
+   প্রবাহের ইঙ্গিত, আসল প্রবাহ নয় (ভিডিও নয়); বিদ্যমান ripple
+   রিং-এর সঙ্গে মিলে জলের চলা বোঝায়। background-position-x-ই
+   v17-এর একমাত্র non-transform/opacity অ্যানিমেশন। */
+.theme-fx .fx-riverflow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  background: repeating-linear-gradient(100deg, transparent 0 90px, rgba(255, 255, 255, 0.28) 90px 96px, transparent 96px 190px);
+  opacity: 0.3;
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 55%, transparent 100%);
+  animation: fx-riverflow 18s linear infinite;
+  pointer-events: none;
+}
+@keyframes fx-riverflow {
+  from { background-position-x: 0; }
+  to { background-position-x: 190px; }
+}
+
+/* শীত: বড় আসল তুষারকণা (snowflake.webp) — গাঢ় অংশে শুরু হয়,
+   একই fx-snow-fall-এ ধীরে পড়ে (২৪–৩০s, TS-এ duration)। */
+.theme-fx .fx-bigsnow {
+  position: absolute;
+  height: auto;
+  will-change: transform;
+  filter: blur(0.5px);
+  animation: fx-snow-fall 26s linear infinite;
+}
+
+/* শীত: ডালের কুঁড়ি — ছোট leaf-mango.webp (৮–১২px), একে একে গজায়
+   (scale(0)→scale(1), ২.৪s ease-out forwards, প্রতিটিতে আলাদা
+   delay — TS টেমপ্লেটে inline style)। */
+.theme-fx .fx-barebranch .fx-bud {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: fx-bud-grow 2.4s ease-out forwards;
+}
+@keyframes fx-bud-grow {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* শীত: ঘাসের ব্যান্ডে শিশিরের twinkle বিন্দু ×১২ (৩–৬px radial সাদা) —
+   পুরো স্ক্রিনে ওয়াশ নয়, শুধু নিচের ঘাসে (top ৮৪–৯৮% ≈ bottom ২–১৬%)। */
+.theme-fx .fx-dew {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0) 100%);
+  will-change: transform, opacity;
+  animation: fx-dew-twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes fx-dew-twinkle {
+  from { opacity: 0.15; transform: scale(0.6); }
+  to { opacity: 0.9; transform: scale(1.2); }
+}
+
+/* v17: নতুন img উপাদানেও will-change: transform (compositor hint)।
+   (.fx-sun/.fx-mango/.fx-jack/.fx-kashwhite/.fx-farmer-walk-এর
+   will-change কম্পোনেন্টের styles-এই দেওয়া আছে।) */
+.theme-fx img.fx-bigsnow,
+.theme-fx .fx-butterfly img {
+  will-change: transform;
+}
+
+/* v17 ফলব্যাক (ব্যবহার হয়নি — PIL-কাটা ডানা স্ক্রিনশটে ঠিক দেখালে
+   এই নিয়ম লাগবে না): প্রজাপতি পুরো ছবিতে হালকা scaleX flap
+   (1→0.88, ০.২৬s) — ডানা কাটা খারাপ দেখালে টেমপ্লেটে wing-l/r
+   img-এর বদলে একটাই <img class="fx-butterfly"> বসিয়ে এই
+   ক্লাসটি চালু করবে:
+   .theme-fx img.fx-butterfly { animation: fx-butterfly-flap 0.26s ease-in-out infinite alternate; }
+   @keyframes fx-butterfly-flap { from { transform: scaleX(1); } to { transform: scaleX(0.88); } }
+   (আপাতত কমেন্ট-আকারে রাখা — চালু করলে উপরের দুই লাইনের কমেন্ট তুলবে।) */

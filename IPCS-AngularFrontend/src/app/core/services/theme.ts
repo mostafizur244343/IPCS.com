@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 
 /** The six Bengali seasons (ছয় ঋতু). */
-export type SeasonKey = 'grishmo' | 'borsha' | 'shorot' | 'hemonto' | 'sheet' | 'bosonto';
+export type SeasonKey = 'grishmo' | 'borsha' | 'shorot' | 'hemonto' | 'sheet' | 'bosonto' | 'july';
 
 /**
  * Theme mode: 'simple' is the original Atelier look (no scene, no
@@ -15,7 +15,7 @@ export type ThemeMode = 'simple' | 'auto' | SeasonKey;
 export const THEME_STORAGE_KEY = 'ipcs-theme';
 
 /** The six seasons, in calendar order. */
-export const SEASONS: SeasonKey[] = ['grishmo', 'borsha', 'shorot', 'hemonto', 'sheet', 'bosonto'];
+export const SEASONS: SeasonKey[] = ['grishmo', 'borsha', 'shorot', 'hemonto', 'sheet', 'bosonto', 'july'];
 
 /**
  * Season boundaries as [start, end] month-day numbers (month * 100 + day),
