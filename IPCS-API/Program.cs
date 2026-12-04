@@ -93,7 +93,17 @@ builder.Services.AddControllers()
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<IPermissionService, PermissionService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
-builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<IEmailService>(sp =>
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+    // Render's free tier blocks outbound SMTP (ports 25/465/587). When a
+    // SendGrid API key is configured, send over its HTTPS API instead;
+    // otherwise fall back to SMTP (local dev / paid hosting).
+    return !string.IsNullOrWhiteSpace(config["SendGrid:ApiKey"])
+        ? (IEmailService)new SendGridEmailService(config, sp.GetRequiredService<HttpClient>())
+        : new SmtpEmailService(config);
+});
 builder.Services.AddScoped<IOtpService, OtpService>();
 
 
