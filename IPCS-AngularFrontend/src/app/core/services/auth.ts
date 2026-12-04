@@ -36,6 +36,30 @@ export class AuthService {
   }
 
   /**
+   * Public self-signup (no login needed).
+   * First public signup becomes SuperAdmin; later signups stay pending
+   * until an admin assigns a role.
+   */
+  signup(data: any) {
+    return this.api.post<any>('Account/signup', data);
+  }
+
+  /** Forgot password step 1: email a 6-digit reset code. */
+  forgotPassword(email: string) {
+    return this.api.post<any>('Account/forgot-password', { email });
+  }
+
+  /** Forgot password step 2: verify the code, get a reset token. */
+  verifyOtp(email: string, code: string) {
+    return this.api.post<any>('Account/verify-otp', { email, code });
+  }
+
+  /** Forgot password step 3: set a new password with the reset token. */
+  resetPassword(data: any) {
+    return this.api.post<any>('Account/reset-password', data);
+  }
+
+  /**
    * Logs out the current user and clears all session data
    */
   logout() {

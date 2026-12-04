@@ -1,6 +1,7 @@
 using IPCS_Model.DTOs;
 using IPCS_Model.Identity;
 using IPCS_Service.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using IPCS_API.Attributes;
@@ -17,10 +18,12 @@ namespace IPCS_API.Controllers
     public class AccountController : ControllerBase
     {
         private readonly IAccountService _accountService;
+        private readonly IOtpService _otpService;
 
-        public AccountController(IAccountService accountService)
+        public AccountController(IAccountService accountService, IOtpService otpService)
         {
             _accountService = accountService;
+            _otpService = otpService;
         }
 
         /* 
@@ -77,6 +80,127 @@ namespace IPCS_API.Controllers
             catch (Exception ex)
             {
                 return BadRequest(new { Message = "Registration Error..." + ex.Message });
+            }
+        }
+
+
+        /// <summary>
+        /// Public self-signup. NOTE: the route is "signup", not "register" —
+        /// POST api/Account/register already exists for admins
+        /// ([PermissionAuthorize(ManageUsers)]) and ASP.NET Core cannot have
+        /// two actions on the same route. Email AND mobile are both required.
+        /// First public signup = auto SuperAdmin; later signups stay pending
+        /// until an admin assigns a role (login then says "pending approval").
+        /// </summary>
+        [AllowAnonymous]
+        [HttpPost("signup")]
+        public async Task<IActionResult> PublicRegister([FromBody] PublicRegisterModel model)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Wrong Information, Please Check ");
+                }
+
+                var user = new User
+                {
+                    FullName = model.FullName,
+                    Email = model.Email,
+                    UserName = model.Email,
+                    PhoneNumber = model.MobileNumber,
+                    JoiningDate = DateTime.Now,
+                    IsActive = true
+                };
+
+                var isSuperAdmin = await _accountService.PublicRegisterAsync(user, model.Password);
+
+                if (isSuperAdmin)
+                {
+                    return Ok(new { Message = "Account created successfully. You are the first user, so the SuperAdmin role has been assigned. You can now sign in.", IsSuperAdmin = true });
+                }
+
+                return Ok(new { Message = "Account created successfully. Waiting for Admin approval/Role assignment.", IsSuperAdmin = false });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = "Registration Error: " + ex.Message });
+            }
+        }
+
+        /// <summary>
+        /// Forgot password, step 1: email a 6-digit reset code (valid 10 min).
+        /// Always answers the same generic message, whether or not an account
+        /// exists for the email, so the endpoint never reveals which emails
+        /// are registered.
+        /// </summary>
+        [AllowAnonymous]
+        [HttpPost("forgot-password")]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordModel model)
+        {
+            const string genericMessage = "If an account exists with this email, a reset code has been sent.";
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Wrong Information, Please Check ");
+                }
+
+                await _otpService.RequestPasswordResetOtpAsync(model.Email);
+                return Ok(new { Message = genericMessage });
+            }
+            catch (Exception)
+            {
+                // Rate limit / email failure: still the generic answer.
+                return Ok(new { Message = genericMessage });
+            }
+        }
+
+        /// <summary>
+        /// Forgot password, step 2: verify the 6-digit code from the email.
+        /// Returns the reset token the reset-password step requires.
+        /// </summary>
+        [AllowAnonymous]
+        [HttpPost("verify-otp")]
+        public async Task<IActionResult> VerifyOtp([FromBody] VerifyOtpModel model)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Wrong Information, Please Check ");
+                }
+
+                var resetToken = await _otpService.VerifyOtpAsync(model.Email, model.Code);
+                return Ok(new { Message = "Code verified.", ResetToken = resetToken });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
+            }
+        }
+
+        /// <summary>
+        /// Forgot password, step 3: set a new password with the reset token
+        /// from verify-otp. The OTP code itself is never accepted here.
+        /// </summary>
+        [AllowAnonymous]
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordModel model)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest("Wrong Information, Please Check ");
+                }
+
+                await _otpService.ResetPasswordAsync(model.Email, model.ResetToken, model.NewPassword);
+                return Ok(new { Message = "Password reset successfully. You can now sign in." });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { Message = ex.Message });
             }
         }
 

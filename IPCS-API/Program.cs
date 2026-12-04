@@ -93,6 +93,8 @@ builder.Services.AddControllers()
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<IPermissionService, PermissionService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+builder.Services.AddScoped<IOtpService, OtpService>();
 
 
 builder.Services.AddScoped<ICategoryService, CategoryService>();

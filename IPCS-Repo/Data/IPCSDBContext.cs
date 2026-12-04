@@ -21,6 +21,9 @@ namespace IPCS_Repo.Data
         public DbSet<UOM> UOMs { get; set; }
         public DbSet<GlobalUnitConversion> GlobalUnitConversions { get; set; }
 
+        // Forgot-password email OTP codes (see PasswordResetOtp).
+        public DbSet<PasswordResetOtp> PasswordResetOtps { get; set; }
+
         public DbSet<Manufacturer> Manufacturers { get; set; }
         public DbSet<GenericInfo> GenericInfos { get; set; }
         public DbSet<StoreLocation> StoreLocations { get; set; }
@@ -155,6 +158,10 @@ builder.Entity<ProductUnitConversion>()
             builder.Entity<Product>().HasIndex(p => p.GenericId);
             builder.Entity<Product>().HasIndex(p => p.IsActive);
             builder.Entity<Product>().HasIndex(p => p.ProductCode);
+
+            // Forgot-password OTP lookups are always by email, newest first.
+            builder.Entity<PasswordResetOtp>().HasIndex(o => o.Email);
+            builder.Entity<PasswordResetOtp>().HasIndex(o => new { o.Email, o.CreatedAtUtc });
 
             // Permission System Indexes
             builder.Entity<AppModule>().HasIndex(m => m.Name);

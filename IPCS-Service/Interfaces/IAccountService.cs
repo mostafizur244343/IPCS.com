@@ -9,6 +9,12 @@ namespace IPCS_Service.Interfaces
         //Registration Method in time just simple after Completing i use DTO
         Task<IdentityResult> RegisterAsync(User user, string password, string roleName);
 
+        /// <summary>
+        /// Public self-signup. Returns true when the new user was made a
+        /// SuperAdmin (first public signup — see AccountService).
+        /// </summary>
+        Task<bool> PublicRegisterAsync(User user, string password);
+
 
         //Login Method Which Return Token
         Task<string?> LoginAsync(string emailOrMobile, string password);

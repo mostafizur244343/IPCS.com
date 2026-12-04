@@ -3,11 +3,13 @@
 using IPCS_Model.Identity;
 using IPCS_Service.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using System.Text.RegularExpressions;
 
 
 namespace IPCS_Service.Implementation
@@ -72,8 +74,85 @@ namespace IPCS_Service.Implementation
         }
 
         /// <summary>
+        /// Public self-signup (no admin needed).
+        /// Email AND mobile are both required and must be unique.
+        /// First public signup becomes SuperAdmin; everyone after that gets
+        /// no role and stays "pending approval" until an admin assigns one.
+        /// Returns true when the new user was made SuperAdmin.
+        /// Note: the startup-seeded superadmin@ipcs.com account does not
+        /// count as a signup — the first real person to sign up still gets
+        /// SuperAdmin even though that system account already exists.
+        /// </summary>
+        public async Task<bool> PublicRegisterAsync(User user, string password)
+        {
+            const string seededSuperAdminEmail = "superadmin@ipcs.com";
+            const string superAdminRole = "SuperAdmin";
+
+            if (user == null)
+            {
+                throw new ArgumentNullException("Please Enter User Information");
+            }
+
+            user.Email = user.Email!.Trim();
+            user.UserName = user.Email;
+            user.PhoneNumber = NormalizeMobile(user.PhoneNumber);
+
+            // 1. Duplicate email?
+            if (await _userManager.FindByEmailAsync(user.Email) != null)
+            {
+                throw new Exception("An account with this email already exists.");
+            }
+
+            // 2. Mobile must be a Bangladeshi number, and unique.
+            if (string.IsNullOrWhiteSpace(user.PhoneNumber)
+                || !Regex.IsMatch(user.PhoneNumber, @"^(\+8801|01)[3-9]\d{8}$"))
+            {
+                throw new Exception("Please enter a valid Bangladeshi mobile number (e.g. 01XXXXXXXXX).");
+            }
+            if (await _userManager.Users.AnyAsync(u => u.PhoneNumber == user.PhoneNumber))
+            {
+                throw new Exception("An account with this mobile number already exists.");
+            }
+
+            // 3. Is this the first real person to sign up? (Checked BEFORE
+            // creating the user — after creation the check would always be true.)
+            var isFirstPublicSignup = !await _userManager.Users
+                .AnyAsync(u => u.Email != seededSuperAdminEmail);
+
+            // 4. Create the user (Identity enforces the password rules:
+            // 6+ chars, digit, upper- and lower-case letter).
+            var result = await _userManager.CreateAsync(user, password);
+            if (!result.Succeeded)
+            {
+                throw new Exception(string.Join("; ", result.Errors.Select(e => e.Description)));
+            }
+
+            // 5. First public signup = auto SuperAdmin, the rest = pending.
+            if (isFirstPublicSignup)
+            {
+                if (!await _roleManager.RoleExistsAsync(superAdminRole))
+                {
+                    await _roleManager.CreateAsync(new IdentityRole(superAdminRole));
+                }
+                await _userManager.AddToRoleAsync(user, superAdminRole);
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>Strips spaces and dashes from a mobile number.</summary>
+        private static string? NormalizeMobile(string? mobile)
+        {
+            if (string.IsNullOrWhiteSpace(mobile)) return mobile;
+            return mobile.Replace(" ", string.Empty).Replace("-", string.Empty).Trim();
+        }
+
+        /// <summary>
         /// Authenticates a user using Email or Mobile Number.
         /// If login is successful, returns a JWT token.
+        /// Mobile input is normalized (spaces/dashes stripped) the same way
+        /// signup stores it, so "0171 234 5678" logs in like "01712345678".
         /// </summary>
         public async Task<string?> LoginAsync(string emailOrMobile, string password)
         {
@@ -90,7 +169,8 @@ namespace IPCS_Service.Implementation
                 // 2. If not found by email or no '@', try searching by Phone Number
                 if (user == null)
                 {
-                    user = _userManager.Users.FirstOrDefault(u => u.PhoneNumber == emailOrMobile);
+                    var normalizedMobile = NormalizeMobile(emailOrMobile);
+                    user = _userManager.Users.FirstOrDefault(u => u.PhoneNumber == normalizedMobile);
                 }
 
                 if (user == null)
@@ -286,7 +366,8 @@ namespace IPCS_Service.Implementation
             {
                 return await _userManager.FindByEmailAsync(emailOrMobile);
             }
-            return _userManager.Users.FirstOrDefault(u => u.PhoneNumber == emailOrMobile);
+            var normalizedMobile = NormalizeMobile(emailOrMobile);
+            return _userManager.Users.FirstOrDefault(u => u.PhoneNumber == normalizedMobile);
         }
 
         public async Task<IList<string>> GetUserRolesAsync(string email)
